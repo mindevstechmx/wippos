@@ -104,6 +104,7 @@ export const Help: React.FC = () => {
                         <li><strong>“No existe un producto con el SKU…”:</strong> se modificó o borró la columna <code className="bg-slate-100 px-1 rounded">sku</code>. Vuelve a exportar y no toques esa columna.</li>
                         <li><strong>El archivo se guardó con otro formato:</strong> al guardar en Excel elige “CSV (delimitado por comas)”. Si se guardó como .xlsx, el sistema no lo leerá.</li>
                         <li><strong>SKU repetido:</strong> cada SKU debe aparecer una sola vez en el archivo; las filas repetidas se omiten.</li>
+                        <li><strong>SKUs que Excel convierte a número:</strong> si un SKU empieza con ceros (<code className="bg-slate-100 px-1 rounded">00123</code>) o es un código largo, selecciona la columna <code className="bg-slate-100 px-1 rounded">sku</code> y dale formato de texto antes de guardar. Si aparece algo como <code className="bg-slate-100 px-1 rounded">7.5E+12</code>, el SKU fue dañado y la fila se omite.</li>
                         <li><strong>El stock no cambió:</strong> se ignoran las filas donde <code className="bg-slate-100 px-1 rounded">stock_nuevo</code> es igual al stock actual.</li>
                     </ul>
                 </div>

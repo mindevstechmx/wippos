@@ -173,49 +173,88 @@ const fetchWithTimeout = async (input: string | URL, init: RequestInit = {}, tim
     }
 };
 
-const parseCsvLine = (line: string, delimiter = ',') => {
-    const values: string[] = [];
+const detectCsvDelimiter = (text: string) => {
+    const firstLine = text.split(/\r?\n/)[0] || '';
+    return (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ';' : ',';
+};
+
+const cleanTextCell = (value: string | undefined) =>
+    String(value ?? '')
+        .normalize('NFC')
+        // eslint-disable-next-line no-control-regex
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+        .trim();
+
+const skuExcelWarning = (sku: string) =>
+    /^[+-]?\d+(?:\.\d+)?e[+-]?\d+$/i.test(sku) || /^\d{12,}$/.test(sku)
+        ? ' Si el SKU original tenía ceros a la izquierda o es un código largo, Excel pudo haberlo convertido a número: formatea la columna sku como texto.'
+        : '';
+
+const parseCsvRecords = (text: string, delimiter: string) => {
+    const records: Array<{ lineNumber: number; values: string[] }> = [];
+    let values: string[] = [];
     let current = '';
     let inQuotes = false;
+    let lineNumber = 1;
+    let recordStartLine = 1;
 
-    for (let index = 0; index < line.length; index += 1) {
-        const char = line[index];
-        const next = line[index + 1];
-        if (char === '"') {
-            if (inQuotes && next === '"') {
-                current += '"';
-                index += 1;
+    const commitValue = () => {
+        values.push(current);
+        current = '';
+    };
+    const commitRecord = () => {
+        commitValue();
+        if (values.some((value) => value.trim() !== '')) {
+            records.push({ lineNumber: recordStartLine, values: values.map((value) => value.trim()) });
+        }
+        values = [];
+    };
+
+    for (let index = 0; index < text.length; index += 1) {
+        const char = text[index];
+        if (inQuotes) {
+            if (char === '"') {
+                if (text[index + 1] === '"') {
+                    current += '"';
+                    index += 1;
+                } else {
+                    inQuotes = false;
+                }
             } else {
-                inQuotes = !inQuotes;
+                if (char === '\n') lineNumber += 1;
+                current += char;
             }
             continue;
         }
-        if (char === delimiter && !inQuotes) {
-            values.push(current);
-            current = '';
+        if (char === '"') {
+            inQuotes = true;
+            continue;
+        }
+        if (char === delimiter) {
+            commitValue();
+            continue;
+        }
+        if (char === '\r') continue;
+        if (char === '\n') {
+            commitRecord();
+            lineNumber += 1;
+            recordStartLine = lineNumber;
             continue;
         }
         current += char;
     }
 
-    values.push(current);
-    return values.map((value) => value.trim());
+    if (current !== '' || values.length > 0) {
+        commitRecord();
+    }
+
+    return records;
 };
 
 const parseBooleanCell = (value: string | undefined, fallback = false) => {
     const normalized = String(value || '').trim().toLowerCase();
     if (!normalized) return fallback;
     return ['1', 'true', 'si', 'sí', 'verdadero', 'activo', 'activa'].includes(normalized);
-};
-
-const parseNumberCell = (value: string | undefined, fallback = 0) => {
-    const normalized = String(value || '')
-        .trim()
-        .replace(/\$/g, '')
-        .replace(/,/g, '');
-    if (!normalized) return fallback;
-    const parsed = Number.parseFloat(normalized);
-    return Number.isFinite(parsed) ? parsed : fallback;
 };
 
 // Tolera números escritos por Excel en español: "12,5" (decimal), "1,234" (miles) y "1.234,56".
@@ -322,12 +361,13 @@ const importProductsFromCsvFile = async (
         raw = new TextDecoder('latin1').decode(buffer);
     }
     raw = raw.replace(/^\uFEFF/, '');
-    const lines = raw.split(/\r?\n/).filter((line) => line.trim());
-    if (lines.length < 2) {
+    const delimiter = detectCsvDelimiter(raw);
+    const records = parseCsvRecords(raw, delimiter);
+    if (records.length < 2) {
         throw new Error('El archivo CSV no contiene filas para importar.');
     }
 
-    const header = parseCsvLine(lines[0]).map((value) => value.toLowerCase());
+    const header = records[0].values.map((value) => value.toLowerCase());
     const required = ['sku', 'nombre', 'precio_compra', 'precio_venta', 'stock'];
     const missing = required.filter((field) => !header.includes(field));
     if (missing.length) {
@@ -347,19 +387,15 @@ const importProductsFromCsvFile = async (
     let processed = 0;
     const seenSkus = new Set<string>();
     const BATCH_SIZE = 50;
-    const rows: Array<{ lineNumber: number; row: string[] }> = [];
-
-    for (let rowIndex = 1; rowIndex < lines.length; rowIndex += 1) {
-        rows.push({ lineNumber: rowIndex + 1, row: parseCsvLine(lines[rowIndex]) });
-    }
+    const rows = records.slice(1).map((record) => ({ lineNumber: record.lineNumber, row: record.values }));
 
     for (let batchStart = 0; batchStart < rows.length; batchStart += BATCH_SIZE) {
         const batch = rows.slice(batchStart, batchStart + BATCH_SIZE);
 
         await prisma.$transaction(async (tx: any) => {
             for (const { lineNumber, row } of batch) {
-                const sku = row[columnIndex('sku')]?.trim();
-                const name = row[columnIndex('nombre')]?.trim();
+                const sku = cleanTextCell(row[columnIndex('sku')]);
+                const name = cleanTextCell(row[columnIndex('nombre')]);
 
                 if (!sku || !name) {
                     errors += 1;
@@ -376,12 +412,12 @@ const importProductsFromCsvFile = async (
                 seenSkus.add(normalizedSku);
 
                 try {
-                    const categoryName = row[columnIndex('categoria')]?.trim() || '';
-                    const purchasePrice = parseNumberCell(row[columnIndex('precio_compra')], Number.NaN);
-                    const salePrice = parseNumberCell(row[columnIndex('precio_venta')], Number.NaN);
-                    const stock = parseNumberCell(row[columnIndex('stock')], Number.NaN);
+                    const categoryName = cleanTextCell(row[columnIndex('categoria')]);
+                    const purchasePrice = parseStockQuantityCell(row[columnIndex('precio_compra')], Number.NaN);
+                    const salePrice = parseStockQuantityCell(row[columnIndex('precio_venta')], Number.NaN);
+                    const stock = parseStockQuantityCell(row[columnIndex('stock')], Number.NaN);
                     const lowStockCell = row[columnIndex('stock_bajo')];
-                    const lowStockThreshold = lowStockCell?.trim() ? parseNumberCell(lowStockCell, Number.NaN) : null;
+                    const lowStockThreshold = cleanTextCell(lowStockCell) ? parseStockQuantityCell(lowStockCell, Number.NaN) : null;
                     const validationErrors: string[] = [];
 
                     if (!Number.isFinite(purchasePrice) || purchasePrice < 0) {
@@ -415,7 +451,7 @@ const importProductsFromCsvFile = async (
                         salePrice,
                         stock,
                         decimalQuantity: parseBooleanCell(row[columnIndex('permite_fraccionado')]),
-                        saleUnit: row[columnIndex('unidad_venta')]?.trim() || 'Piezas',
+                        saleUnit: cleanTextCell(row[columnIndex('unidad_venta')]) || 'Piezas',
                         lowStockThreshold,
                         isActive: parseBooleanCell(row[columnIndex('activo')], true),
                     };
@@ -3038,7 +3074,10 @@ const saveCsvWithDialog = async (defaultName: string, header: string[], rows: Ar
     if (result.canceled || !result.filePath) return { canceled: true };
 
     const escape = (value: any) => {
-        const text = String(value ?? '');
+        let text = String(value ?? '');
+        if (/^[=+\-@\t\r]/.test(text)) {
+            text = `'${text}`;
+        }
         if (text.includes(',') || text.includes('"') || text.includes('\n')) {
             return `"${text.replace(/"/g, '""')}"`;
         }
@@ -3210,7 +3249,10 @@ ipcMain.handle('export-stock-update-csv', async (_, options: { categoryIds?: str
     if (target.canceled || !target.filePath) return { canceled: true };
 
     const escape = (value: any) => {
-        const text = String(value ?? '');
+        let text = String(value ?? '');
+        if (/^[=+\-@\t\r]/.test(text)) {
+            text = `'${text}`;
+        }
         if (text.includes(',') || text.includes('"') || text.includes('\n')) {
             return `"${text.replace(/"/g, '""')}"`;
         }
@@ -3251,7 +3293,10 @@ ipcMain.handle('export-catalog-csv', async () => {
     if (target.canceled || !target.filePath) return { canceled: true };
 
     const escape = (value: any) => {
-        const text = String(value ?? '');
+        let text = String(value ?? '');
+        if (/^[=+\-@\t\r]/.test(text)) {
+            text = `'${text}`;
+        }
         if (text.includes(',') || text.includes('"') || text.includes('\n')) {
             return `"${text.replace(/"/g, '""')}"`;
         }
@@ -3297,13 +3342,13 @@ const importStockUpdateFromCsvFile = async (filePath: string) => {
         raw = new TextDecoder('latin1').decode(buffer);
     }
     raw = raw.replace(/^\uFEFF/, '');
-    const lines = raw.split(/\r?\n/).filter((line) => line.trim());
-    if (lines.length < 2) {
+    const delimiter = detectCsvDelimiter(raw);
+    const records = parseCsvRecords(raw, delimiter);
+    if (records.length < 2) {
         throw new Error('El archivo CSV no contiene filas para procesar.');
     }
 
-    const delimiter = ((lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length) ? ';' : ',';
-    const header = parseCsvLine(lines[0], delimiter).map((value) => value.toLowerCase());
+    const header = records[0].values.map((value) => value.toLowerCase());
     const required = ['sku', 'stock_nuevo'];
     const missing = required.filter((field) => !header.includes(field));
     if (missing.length) {
@@ -3318,17 +3363,14 @@ const importStockUpdateFromCsvFile = async (filePath: string) => {
     const seenSkus = new Set<string>();
     const BATCH_SIZE = 50;
 
-    const rows: Array<{ lineNumber: number; row: string[] }> = [];
-    for (let rowIndex = 1; rowIndex < lines.length; rowIndex += 1) {
-        rows.push({ lineNumber: rowIndex + 1, row: parseCsvLine(lines[rowIndex], delimiter) });
-    }
+    const rows = records.slice(1).map((record) => ({ lineNumber: record.lineNumber, row: record.values }));
 
     for (let batchStart = 0; batchStart < rows.length; batchStart += BATCH_SIZE) {
         const batch = rows.slice(batchStart, batchStart + BATCH_SIZE);
 
         await prisma.$transaction(async (tx: any) => {
             for (const { lineNumber, row } of batch) {
-                const sku = row[columnIndex('sku')]?.trim();
+                const sku = cleanTextCell(row[columnIndex('sku')]);
                 if (!sku) {
                     errors += 1;
                     emitProductImportProgress({ level: 'error', message: `Fila ${lineNumber}: falta el SKU. Se omitió.` });
@@ -3354,13 +3396,13 @@ const importStockUpdateFromCsvFile = async (filePath: string) => {
                     const product = await tx.product.findUnique({ where: { sku } });
                     if (!product) {
                         errors += 1;
-                        emitProductImportProgress({ level: 'error', message: `Fila ${lineNumber}: no existe un producto con el SKU ${sku}. Se omitió.` });
+                        emitProductImportProgress({ level: 'error', message: `Fila ${lineNumber}: no existe un producto con el SKU ${sku}. Se omitió.${skuExcelWarning(sku)}` });
                         continue;
                     }
 
                     const currentStock = Number(product.stock || 0);
 
-                    const reportedCell = row[columnIndex('stock_actual')]?.trim();
+                    const reportedCell = cleanTextCell(row[columnIndex('stock_actual')]);
                     if (reportedCell) {
                         const reportedStock = parseStockQuantityCell(reportedCell, Number.NaN);
                         if (Number.isFinite(reportedStock) && Math.abs(reportedStock - currentStock) > 0.0001) {
@@ -3454,13 +3496,13 @@ const importCatalogFromCsvFile = async (filePath: string) => {
         raw = new TextDecoder('latin1').decode(buffer);
     }
     raw = raw.replace(/^\uFEFF/, '');
-    const lines = raw.split(/\r?\n/).filter((line) => line.trim());
-    if (lines.length < 2) {
+    const delimiter = detectCsvDelimiter(raw);
+    const records = parseCsvRecords(raw, delimiter);
+    if (records.length < 2) {
         throw new Error('El archivo CSV no contiene filas para procesar.');
     }
 
-    const delimiter = ((lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length) ? ';' : ',';
-    const header = parseCsvLine(lines[0], delimiter).map((value) => value.toLowerCase());
+    const header = records[0].values.map((value) => value.toLowerCase());
     const required = ['sku', 'nombre', 'precio_compra', 'precio_venta', 'stock'];
     const missing = required.filter((field) => !header.includes(field));
     if (missing.length) {
@@ -3475,18 +3517,15 @@ const importCatalogFromCsvFile = async (filePath: string) => {
     const seenSkus = new Set<string>();
     const BATCH_SIZE = 50;
 
-    const rows: Array<{ lineNumber: number; row: string[] }> = [];
-    for (let rowIndex = 1; rowIndex < lines.length; rowIndex += 1) {
-        rows.push({ lineNumber: rowIndex + 1, row: parseCsvLine(lines[rowIndex], delimiter) });
-    }
+    const rows = records.slice(1).map((record) => ({ lineNumber: record.lineNumber, row: record.values }));
 
     for (let batchStart = 0; batchStart < rows.length; batchStart += BATCH_SIZE) {
         const batch = rows.slice(batchStart, batchStart + BATCH_SIZE);
 
         await prisma.$transaction(async (tx: any) => {
             for (const { lineNumber, row } of batch) {
-                const sku = row[columnIndex('sku')]?.trim();
-                const name = row[columnIndex('nombre')]?.trim();
+                const sku = cleanTextCell(row[columnIndex('sku')]);
+                const name = cleanTextCell(row[columnIndex('nombre')]);
 
                 if (!sku || !name) {
                     errors += 1;
@@ -3503,12 +3542,12 @@ const importCatalogFromCsvFile = async (filePath: string) => {
                 seenSkus.add(normalizedSku);
 
                 try {
-                    const categoryName = row[columnIndex('categoria')]?.trim() || '';
-                    const purchasePrice = parseNumberCell(row[columnIndex('precio_compra')], Number.NaN);
-                    const salePrice = parseNumberCell(row[columnIndex('precio_venta')], Number.NaN);
+                    const categoryName = cleanTextCell(row[columnIndex('categoria')]);
+                    const purchasePrice = parseStockQuantityCell(row[columnIndex('precio_compra')], Number.NaN);
+                    const salePrice = parseStockQuantityCell(row[columnIndex('precio_venta')], Number.NaN);
                     const stock = parseStockQuantityCell(row[columnIndex('stock')], Number.NaN);
                     const lowStockCell = row[columnIndex('stock_bajo')];
-                    const lowStockThreshold = lowStockCell?.trim() ? parseNumberCell(lowStockCell, Number.NaN) : null;
+                    const lowStockThreshold = cleanTextCell(lowStockCell) ? parseStockQuantityCell(lowStockCell, Number.NaN) : null;
 
                     const validationErrors: string[] = [];
                     if (!Number.isFinite(purchasePrice) || purchasePrice < 0) validationErrors.push('precio_compra inválido');
@@ -3530,12 +3569,17 @@ const importCatalogFromCsvFile = async (filePath: string) => {
                         purchasePrice,
                         salePrice,
                         decimalQuantity: parseBooleanCell(row[columnIndex('permite_fraccionado')]),
-                        saleUnit: row[columnIndex('unidad_venta')]?.trim() || 'Piezas',
+                        saleUnit: cleanTextCell(row[columnIndex('unidad_venta')]) || 'Piezas',
                         lowStockThreshold,
                         isActive: parseBooleanCell(row[columnIndex('activo')], true),
                     };
 
                     const existing = await tx.product.findUnique({ where: { sku } });
+                    if (!existing && /^[+-]?\d+(?:\.\d+)?e[+-]?\d+$/i.test(sku)) {
+                        errors += 1;
+                        emitProductImportProgress({ level: 'error', message: `Fila ${lineNumber}: el SKU ${sku} parece una notación científica generada por Excel. Formatea la columna sku como texto y vuelve a exportar; no se creó el producto.` });
+                        continue;
+                    }
                     if (existing) {
                         const previousStock = Number(existing.stock || 0);
                         const stockChanged = Math.abs(stock - previousStock) > 0.0001;
