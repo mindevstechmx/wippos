@@ -17,6 +17,9 @@ permissions:
     resource: "cargo *"
     effect: allow
   - action: shell
+    resource: "*cargo.exe*"
+    effect: allow
+  - action: shell
     resource: "git status*"
     effect: allow
   - action: shell

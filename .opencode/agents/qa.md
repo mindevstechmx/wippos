@@ -29,6 +29,9 @@ permissions:
     resource: "cargo clippy*"
     effect: allow
   - action: shell
+    resource: "*cargo.exe*"
+    effect: allow
+  - action: shell
     resource: "git status*"
     effect: allow
   - action: shell
