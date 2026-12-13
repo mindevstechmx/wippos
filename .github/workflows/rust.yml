@@ -1,0 +1,36 @@
+name: Rust CI
+
+on:
+  push:
+    paths:
+      - "wippos-rust/**"
+      - ".github/workflows/rust.yml"
+  pull_request:
+    paths:
+      - "wippos-rust/**"
+
+jobs:
+  quality:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: wippos-rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: wippos-rust
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace
