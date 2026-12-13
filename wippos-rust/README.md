@@ -2,6 +2,8 @@
 
 Esta carpeta está reservada para la migración de WipPos a **Rust**. Todavía no contiene código; el objetivo es conservar la versión actual en [`../wippos-react/`](../wippos-react/) mientras se desarrolla la nueva.
 
+📋 Plan completo de migración: [`MIGRATION_PLAN.md`](MIGRATION_PLAN.md)
+
 ## Contexto
 
 WipPos es un POS de escritorio local-first que hoy funciona con Electron + React + Prisma/SQLite. La migración busca conservar el comportamiento y los datos operativos de los clientes actuales.
