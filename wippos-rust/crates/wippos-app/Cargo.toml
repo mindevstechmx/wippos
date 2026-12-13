@@ -7,3 +7,6 @@ authors.workspace = true
 
 [dependencies]
 eframe = "0.38"
+rusqlite = { version = "0.44", features = ["bundled"] }
+rust_decimal = "1.43"
+wippos-core = { path = "../wippos-core" }

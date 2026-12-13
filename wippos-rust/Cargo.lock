@@ -4345,6 +4345,9 @@ name = "wippos-app"
 version = "0.1.0"
 dependencies = [
  "eframe",
+ "rusqlite",
+ "rust_decimal",
+ "wippos-core",
 ]
 
 [[package]]
