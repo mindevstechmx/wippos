@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+dist-scripts/
+release/
+
+# Runtime files and local databases
+.tmp/
+.logs/
+admin-data/
+*.db
+*.sqlite
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Transfer artifacts
+*.zip
+webpos@*.0.0
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Test and tool caches
+.vite/
+.vitest/
+.cache/
+electron/main.js
