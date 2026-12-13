@@ -22,8 +22,8 @@ export const Help: React.FC = () => {
                         En <strong>Catálogo</strong>, presiona el botón <strong>Actualizar Inventario</strong>. Se abre una ventana con dos pestañas:
                     </p>
                     <ul className="list-disc list-inside space-y-1">
-                        <li><strong>Conteo de stock:</strong> para revisar cantidades de productos que ya existen.</li>
-                        <li><strong>Catálogo completo:</strong> para dar de alta productos nuevos o corregir precios, nombres o categorías.</li>
+                        <li><strong>Conteo de stock</strong> (vía segura): solo corrige cantidades de productos existentes; no toca precios, nombres ni crea productos.</li>
+                        <li><strong>Catálogo completo:</strong> dar de alta productos nuevos o corregir precios, nombres, categorías y datos maestros.</li>
                     </ul>
                     <p>En ambos casos el flujo es el mismo: <strong>exportar → editar en Excel → cargar el archivo</strong>.</p>
                 </div>

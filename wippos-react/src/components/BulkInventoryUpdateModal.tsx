@@ -187,19 +187,29 @@ export const BulkInventoryUpdateModal: React.FC<BulkInventoryUpdateModalProps> =
                 </div>
 
                 <div className="p-5 pt-4 overflow-y-auto flex flex-col gap-3">
-                    <div className="flex gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                         <button
                             onClick={() => setMode('stock')}
-                            className={`h-10 px-4 rounded-xl font-bold text-sm transition-colors ${mode === 'stock' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                            className={`text-left rounded-xl border px-3 py-2.5 transition-colors ${mode === 'stock' ? 'border-primary bg-primary/5 ring-2 ring-primary/20' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                         >
-                            Conteo de stock
+                            <div className={`text-sm font-bold ${mode === 'stock' ? 'text-primary' : 'text-slate-700'}`}>Conteo de stock</div>
+                            <div className="text-xs text-slate-500">Solo cantidades · vía segura</div>
                         </button>
                         <button
                             onClick={() => setMode('catalog')}
-                            className={`h-10 px-4 rounded-xl font-bold text-sm transition-colors ${mode === 'catalog' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                            className={`text-left rounded-xl border px-3 py-2.5 transition-colors ${mode === 'catalog' ? 'border-primary bg-primary/5 ring-2 ring-primary/20' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                         >
-                            Catálogo completo
+                            <div className={`text-sm font-bold ${mode === 'catalog' ? 'text-primary' : 'text-slate-700'}`}>Catálogo completo</div>
+                            <div className="text-xs text-slate-500">Altas, precios y datos</div>
                         </button>
+                    </div>
+
+                    <div className="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2">
+                        <p className="text-xs text-slate-500 leading-relaxed">
+                            <span className="font-bold text-slate-600">¿Qué pestaña uso?</span>{' '}
+                            <strong>Solo quiero corregir cantidades</strong> (conteo físico) → <strong>Conteo de stock</strong> (vía segura).{' '}
+                            <strong>Voy a dar de alta productos o corregir precios/datos</strong> → <strong>Catálogo completo</strong>.
+                        </p>
                     </div>
 
                     {mode === 'stock' && (
