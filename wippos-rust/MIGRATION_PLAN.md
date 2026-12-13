@@ -138,6 +138,7 @@ wippos-rust/
 | Divergencia de esquema con Prisma | Congelar DDL en fase 0 y probar contra copias reales de `dev.db`. |
 | Reglas de negocio con matices (redondeo, descuentos, crédito) | Portar `salesRules` con tests que repliquen casos de la versión React. |
 | Accesibilidad y escalado HiDPI en egui | Revisar `pixels_per_point`, zoom y tamaños táctiles desde fase 2. |
+| Driver Vulkan de Intel (`igvk64.dll`) crashea con el renderer wgpu (confirmado en este equipo, 0xc0000005) | Usar el renderer **glow (OpenGL)** de eframe por defecto; probar en equipos con gráficos Intel y documentar fallback. |
 | Doble mantenimiento durante la migración | Congelar features nuevas en React salvo correcciones críticas; todo lo nuevo va a Rust. |
 
 ---

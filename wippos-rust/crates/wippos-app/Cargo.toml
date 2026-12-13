@@ -6,7 +6,10 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
-eframe = "0.38"
+# `glow` (OpenGL) se usa como renderer para evitar el crash del driver Vulkan
+# de Intel (`igvk64.dll`) que ocurría con el backend wgpu por defecto.
+eframe = { version = "0.38", features = ["glow"] }
+rfd = "0.15"
 rusqlite = { version = "0.44", features = ["bundled"] }
 rust_decimal = "1.43"
 wippos-core = { path = "../wippos-core" }

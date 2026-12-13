@@ -40,6 +40,11 @@ fn main() -> eframe::Result {
     let database = wippos_core::open_and_migrate(&database_path);
 
     let options = eframe::NativeOptions {
+        // OpenGL (glow) evita el crash del driver Vulkan de Intel (`igvk64.dll`,
+        // 31.0.101.2140) que provocaba wgpu por defecto en este equipo. La
+        // alternativa verificada era `WGPU_BACKEND=dx12`; glow no depende de
+        // variables de entorno.
+        renderer: eframe::Renderer::Glow,
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([1024.0, 700.0])

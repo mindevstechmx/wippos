@@ -1,5 +1,6 @@
 //! Pantalla de catálogo: productos, categorías y ajuste de inventario.
 
+mod bulk;
 mod dialogs;
 
 use std::cmp::Ordering;
@@ -18,6 +19,7 @@ use crate::theme::{
     SLATE_700, SLATE_800, WHITE, badge, card, category_color, primary_button, secondary_button,
     tab_button,
 };
+use bulk::{BulkEffect, BulkModal};
 use dialogs::{CategoryForm, Dialog, DialogOutcome, ProductForm, StockForm, Submission};
 
 const PAGE_SIZE: usize = 50;
@@ -34,6 +36,7 @@ pub struct CatalogState {
     sort: ProductSort,
     page: usize,
     dialog: Option<Dialog>,
+    bulk: Option<BulkModal>,
     pending: Option<Pending>,
     busy: bool,
     loaded: bool,
@@ -51,6 +54,7 @@ impl Default for CatalogState {
             sort: ProductSort::default(),
             page: 0,
             dialog: None,
+            bulk: None,
             pending: None,
             busy: false,
             loaded: false,
@@ -97,12 +101,37 @@ impl CatalogState {
                 });
             }
             DbReply::Failed(message) => {
-                if dialog_matches(pending, self.dialog.as_ref()) {
+                if self.bulk.as_ref().is_some_and(|bulk| bulk.is_busy()) {
+                    if let Some(bulk) = &mut self.bulk {
+                        bulk.fail(message);
+                    }
+                } else if dialog_matches(pending, self.dialog.as_ref()) {
                     if let Some(dialog) = &mut self.dialog {
                         dialog.set_error(message);
                     }
                 } else {
                     self.error = Some(message);
+                }
+            }
+            DbReply::Exported { bytes } => {
+                if let Some(bulk) = &mut self.bulk {
+                    bulk.finish_export(bytes);
+                }
+            }
+            DbReply::StockImported { snapshot, summary } => {
+                self.apply_snapshot(*snapshot);
+                self.loaded = true;
+                self.error = None;
+                if let Some(bulk) = &mut self.bulk {
+                    bulk.finish_stock_import(*summary);
+                }
+            }
+            DbReply::CatalogImported { snapshot, summary } => {
+                self.apply_snapshot(*snapshot);
+                self.loaded = true;
+                self.error = None;
+                if let Some(bulk) = &mut self.bulk {
+                    bulk.finish_catalog_import(*summary);
                 }
             }
         }
@@ -138,8 +167,50 @@ impl CatalogState {
             }
         }
 
+        let bulk_effect = match self.bulk.as_mut() {
+            Some(bulk) => bulk.show(ui.ctx(), &self.categories),
+            None => BulkEffect::None,
+        };
+        self.apply_bulk(bulk_effect, db);
+
         if let Some(action) = action {
             self.apply(action, db);
+        }
+    }
+
+    /// Traduce la acción del modal de inventario masivo en comandos del hilo de datos.
+    fn apply_bulk(&mut self, effect: BulkEffect, db: &mut DbClient) {
+        match effect {
+            BulkEffect::None => {}
+            BulkEffect::Close => self.bulk = None,
+            BulkEffect::Export { mode, category_ids } => {
+                let command = match mode {
+                    bulk::BulkMode::Stock => DbCommand::ExportStockCsv { category_ids },
+                    bulk::BulkMode::Catalog => DbCommand::ExportCatalogCsv,
+                };
+                if db.send(command) {
+                    self.busy = true;
+                    if let Some(bulk) = &mut self.bulk {
+                        bulk.begin_export();
+                    }
+                } else if let Some(bulk) = &mut self.bulk {
+                    bulk.fail(CONNECTION_ERROR);
+                }
+            }
+            BulkEffect::Import { mode, bytes } => {
+                let command = match mode {
+                    bulk::BulkMode::Stock => DbCommand::ImportStockCsv { bytes },
+                    bulk::BulkMode::Catalog => DbCommand::ImportCatalogCsv { bytes },
+                };
+                if db.send(command) {
+                    self.busy = true;
+                    if let Some(bulk) = &mut self.bulk {
+                        bulk.begin_import();
+                    }
+                } else if let Some(bulk) = &mut self.bulk {
+                    bulk.fail(CONNECTION_ERROR);
+                }
+            }
         }
     }
 
@@ -154,6 +225,7 @@ impl CatalogState {
                 self.dialog = Some(Dialog::Product(Box::new(ProductForm::create())));
             }
             Action::NewCategory => self.dialog = Some(Dialog::Category(CategoryForm::new())),
+            Action::BulkInventory => self.bulk = Some(BulkModal::new()),
             Action::Edit(id) => {
                 let product = self.product_by_id(&id);
                 if let Some(product) = product {
@@ -250,6 +322,12 @@ impl CatalogState {
                 };
                 if ui.add(primary_button(label)).clicked() {
                     *action = Some(next);
+                }
+                if ui
+                    .add_enabled(!self.busy, secondary_button("Actualizar inventario"))
+                    .clicked()
+                {
+                    *action = Some(Action::BulkInventory);
                 }
                 if ui
                     .add_enabled(!self.busy, secondary_button("Actualizar"))
@@ -565,6 +643,7 @@ enum Action {
     Reload,
     NewProduct,
     NewCategory,
+    BulkInventory,
     Edit(String),
     AdjustStock(String),
     Sort(ProductSortKey),

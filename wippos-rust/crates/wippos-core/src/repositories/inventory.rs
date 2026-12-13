@@ -10,6 +10,12 @@ use crate::sql::to_real;
 const LIST_SQL: &str = "SELECT * FROM InventoryMovement ORDER BY date DESC, rowid DESC LIMIT ?1";
 const LIST_BY_PRODUCT_SQL: &str = "SELECT * FROM InventoryMovement WHERE productId = ?1 \
                                    ORDER BY date DESC, rowid DESC LIMIT ?2";
+const UPDATE_STOCK_SQL: &str =
+    "UPDATE Product SET stock = stock + ?1, updatedAt = ?2 WHERE id = ?3";
+const INSERT_MOVEMENT_SQL: &str = "INSERT INTO InventoryMovement (\
+                                       id, productId, quantity, movementType, reason, unit, userId, \
+                                       relatedSaleId, relatedReturnId, shiftId, date, syncStatus\
+                                   ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, NULL, ?9, ?10, 'PENDING')";
 
 /// Datos para registrar un movimiento de inventario.
 #[derive(Debug, Clone)]
@@ -43,6 +49,82 @@ impl NewInventoryMovement {
     }
 }
 
+/// Movimiento que se inserta tal cual, ya con su cantidad firmada.
+///
+/// Es el bloque que comparten el registro manual de inventario y la venta. La
+/// variación de existencias va aparte, en [`apply_stock_delta`], porque
+/// `process-sale` descuenta `quantity` y registra `-abs(quantity)`.
+#[derive(Debug, Clone)]
+pub(crate) struct MovementRecord<'a> {
+    pub product_id: &'a str,
+    /// Cantidad firmada que se guarda en `InventoryMovement.quantity`.
+    pub quantity: Decimal,
+    pub movement_type: &'a MovementType,
+    pub reason: Option<&'a str>,
+    pub unit: &'a str,
+    pub user_id: Option<&'a str>,
+    pub related_sale_id: Option<&'a str>,
+    pub shift_id: Option<&'a str>,
+    /// Milisegundos desde la época Unix; también refresca `Product.updatedAt`.
+    pub date: i64,
+}
+
+/// Aplica una variación de existencias sobre un producto.
+///
+/// No abre transacción: reutiliza la conexión (o la transacción) del llamador,
+/// que es lo que permite agrupar la venta completa en un solo `COMMIT`.
+pub(crate) fn apply_stock_delta(
+    connection: &Connection,
+    product_id: &str,
+    delta: Decimal,
+    date: i64,
+) -> Result<()> {
+    let changed =
+        connection.execute(UPDATE_STOCK_SQL, params![to_real(delta)?, date, product_id])?;
+    if changed == 0 {
+        return Err(CoreError::NotFound(format!("producto {product_id}")));
+    }
+    Ok(())
+}
+
+/// Inserta un movimiento de inventario sin tocar el stock ni abrir transacción.
+pub(crate) fn insert_movement(
+    connection: &Connection,
+    record: &MovementRecord<'_>,
+) -> Result<InventoryMovement> {
+    let id = Uuid::new_v4().to_string();
+    connection.execute(
+        INSERT_MOVEMENT_SQL,
+        params![
+            &id,
+            record.product_id,
+            to_real(record.quantity)?,
+            record.movement_type.as_str(),
+            record.reason,
+            record.unit,
+            record.user_id,
+            record.related_sale_id,
+            record.shift_id,
+            record.date,
+        ],
+    )?;
+
+    Ok(InventoryMovement {
+        id,
+        product_id: record.product_id.to_string(),
+        quantity: record.quantity,
+        movement_type: record.movement_type.clone(),
+        reason: record.reason.map(str::to_string),
+        unit: record.unit.to_string(),
+        user_id: record.user_id.map(str::to_string),
+        related_sale_id: record.related_sale_id.map(str::to_string),
+        related_return_id: None,
+        shift_id: record.shift_id.map(str::to_string),
+        date: record.date,
+        sync_status: "PENDING".to_string(),
+    })
+}
+
 /// Registra un movimiento y actualiza el stock en la misma transacción.
 ///
 /// Reproduce el handler `add-inventory-movement` de la versión React: la
@@ -60,58 +142,30 @@ pub fn add_inventory_movement(
     } else {
         quantity
     };
-    let signed_real = to_real(signed)?;
-    let id = Uuid::new_v4().to_string();
     let date = now_ms();
     let unit = input.unit.clone().unwrap_or_else(|| "PIECES".to_string());
 
     let transaction = connection.transaction()?;
 
-    let updated = transaction.execute(
-        "UPDATE Product SET stock = stock + ?1, updatedAt = ?2 WHERE id = ?3",
-        params![signed_real, date, &input.product_id],
-    )?;
-    if updated == 0 {
-        return Err(CoreError::NotFound(format!(
-            "producto {}",
-            input.product_id
-        )));
-    }
-
-    transaction.execute(
-        "INSERT INTO InventoryMovement (\
-             id, productId, quantity, movementType, reason, unit, userId, \
-             relatedSaleId, relatedReturnId, shiftId, date, syncStatus\
-         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, NULL, NULL, ?8, ?9, 'PENDING')",
-        params![
-            &id,
-            &input.product_id,
-            signed_real,
-            input.movement_type.as_str(),
-            &input.reason,
-            &unit,
-            &input.user_id,
-            &input.shift_id,
+    apply_stock_delta(&transaction, &input.product_id, signed, date)?;
+    let movement = insert_movement(
+        &transaction,
+        &MovementRecord {
+            product_id: &input.product_id,
+            quantity: signed,
+            movement_type: &input.movement_type,
+            reason: input.reason.as_deref(),
+            unit: &unit,
+            user_id: input.user_id.as_deref(),
+            related_sale_id: None,
+            shift_id: input.shift_id.as_deref(),
             date,
-        ],
+        },
     )?;
 
     transaction.commit()?;
 
-    Ok(InventoryMovement {
-        id,
-        product_id: input.product_id.clone(),
-        quantity: signed,
-        movement_type: input.movement_type.clone(),
-        reason: input.reason.clone(),
-        unit,
-        user_id: input.user_id.clone(),
-        related_sale_id: None,
-        related_return_id: None,
-        shift_id: input.shift_id.clone(),
-        date,
-        sync_status: "PENDING".to_string(),
-    })
+    Ok(movement)
 }
 
 /// Lista los movimientos más recientes, opcionalmente de un solo producto.

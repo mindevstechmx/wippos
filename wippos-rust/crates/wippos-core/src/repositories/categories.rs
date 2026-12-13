@@ -9,6 +9,7 @@ const DEFAULT_COLOR: &str = "#3b82f6";
 
 const LIST_SQL: &str = "SELECT * FROM Category ORDER BY name ASC";
 const FIND_SQL: &str = "SELECT * FROM Category WHERE id = ?1";
+const FIND_BY_NAME_SQL: &str = "SELECT * FROM Category WHERE name = ?1";
 const COUNT_BY_NAME_SQL: &str = "SELECT COUNT(*) FROM Category WHERE name = ?1";
 const COUNT_BY_SLUG_SQL: &str = "SELECT COUNT(*) FROM Category WHERE slug = ?1";
 const INSERT_SQL: &str = "INSERT INTO Category (id, name, slug, color, active, createdAt, updatedAt) \
@@ -59,6 +60,18 @@ impl<'a> CategoryRepository<'a> {
         let result = self
             .connection
             .query_row(FIND_SQL, params![id], Category::from_row);
+        let category = result.optional()?;
+        Ok(category)
+    }
+
+    /// Busca una categoría por nombre exacto (el nombre es único en la base).
+    ///
+    /// Es la búsqueda que usa la importación de catálogo (`ensureCategoryByName`
+    /// en la versión React) antes de crear una categoría.
+    pub fn find_by_name(&self, name: &str) -> Result<Option<Category>> {
+        let result = self
+            .connection
+            .query_row(FIND_BY_NAME_SQL, params![name], Category::from_row);
         let category = result.optional()?;
         Ok(category)
     }

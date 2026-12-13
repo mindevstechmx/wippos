@@ -12,8 +12,10 @@ use rusqlite::Connection;
 use rust_decimal::Decimal;
 
 use wippos_core::{
-    Category, CategoryRepository, MovementType, NewCategory, NewInventoryMovement, NewProduct,
-    Product, ProductRepository, ProductWithCategory, add_inventory_movement,
+    CatalogImportSummary, Category, CategoryRepository, MovementType, NewCategory,
+    NewInventoryMovement, NewProduct, Product, ProductRepository, ProductWithCategory,
+    StockImportSummary, add_inventory_movement, export_catalog_csv, export_stock_csv,
+    import_catalog_csv, import_stock_csv,
 };
 
 /// Copia del catálogo que viaja entre el hilo de datos y la UI.
@@ -38,6 +40,21 @@ pub enum DbCommand {
         movement_type: MovementType,
         reason: String,
     },
+    /// Genera el CSV de conteo de stock; `None` exporta todo el inventario y el
+    /// valor especial `__none__` filtra productos sin categoría.
+    ExportStockCsv {
+        category_ids: Option<Vec<String>>,
+    },
+    /// Genera el CSV del catálogo completo.
+    ExportCatalogCsv,
+    /// Aplica un CSV de conteo de stock.
+    ImportStockCsv {
+        bytes: Vec<u8>,
+    },
+    /// Aplica un CSV de catálogo completo.
+    ImportCatalogCsv {
+        bytes: Vec<u8>,
+    },
 }
 
 /// Respuestas del hilo de datos.
@@ -51,6 +68,18 @@ pub enum DbReply {
     },
     /// Error legible para el usuario español (es-MX).
     Failed(String),
+    /// CSV generado y listo para que la UI lo guarde en disco.
+    Exported { bytes: Vec<u8> },
+    /// Conteo de stock aplicado; el catálogo se recarga por si cambió el stock.
+    StockImported {
+        snapshot: Box<CatalogSnapshot>,
+        summary: Box<StockImportSummary>,
+    },
+    /// Catálogo aplicado; la instantánea incluye productos y categorías nuevas.
+    CatalogImported {
+        snapshot: Box<CatalogSnapshot>,
+        summary: Box<CatalogImportSummary>,
+    },
 }
 
 /// Cliente del hilo de datos que usa la UI.
@@ -137,6 +166,36 @@ fn execute(connection: &mut Connection, command: DbCommand) -> DbReply {
                 format!("Inventario de \"{product_name}\" actualizado.")
             })
         }
+        DbCommand::ExportStockCsv { category_ids } => {
+            match export_stock_csv(connection, category_ids.as_deref()) {
+                Ok(bytes) => DbReply::Exported { bytes },
+                Err(error) => DbReply::Failed(error_message(&error)),
+            }
+        }
+        DbCommand::ExportCatalogCsv => match export_catalog_csv(connection) {
+            Ok(bytes) => DbReply::Exported { bytes },
+            Err(error) => DbReply::Failed(error_message(&error)),
+        },
+        DbCommand::ImportStockCsv { bytes } => match import_stock_csv(connection, &bytes) {
+            Ok(summary) => match load_snapshot(connection) {
+                Ok(snapshot) => DbReply::StockImported {
+                    snapshot: Box::new(snapshot),
+                    summary: Box::new(summary),
+                },
+                Err(error) => DbReply::Failed(error),
+            },
+            Err(error) => DbReply::Failed(error_message(&error)),
+        },
+        DbCommand::ImportCatalogCsv { bytes } => match import_catalog_csv(connection, &bytes) {
+            Ok(summary) => match load_snapshot(connection) {
+                Ok(snapshot) => DbReply::CatalogImported {
+                    snapshot: Box::new(snapshot),
+                    summary: Box::new(summary),
+                },
+                Err(error) => DbReply::Failed(error),
+            },
+            Err(error) => DbReply::Failed(error_message(&error)),
+        },
     }
 }
 
