@@ -259,14 +259,16 @@ export const BulkInventoryUpdateModal: React.FC<BulkInventoryUpdateModalProps> =
                             disabled={isBusy || categoryScopeMissing}
                             className="h-12 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                            <Download size={16} /> {isExporting ? 'Exportando...' : 'Exportar CSV'}
+                            <Download size={16} /> {isExporting
+                                ? 'Descargando...'
+                                : mode === 'stock' ? 'Descargar inventario' : 'Descargar catálogo'}
                         </button>
                         <button
                             onClick={handleApply}
                             disabled={isBusy}
                             className="h-12 px-4 rounded-xl bg-primary text-white font-bold flex items-center justify-center gap-2 disabled:opacity-60"
                         >
-                            <FolderUp size={16} /> {isApplying ? 'Aplicando cambios...' : 'Cargar archivo'}
+                            <FolderUp size={16} /> {isApplying ? 'Aplicando cambios...' : 'Subir y aplicar'}
                         </button>
                     </div>
 
@@ -278,16 +280,16 @@ export const BulkInventoryUpdateModal: React.FC<BulkInventoryUpdateModalProps> =
                         {mode === 'stock' ? (
                             <p className="text-xs text-slate-500 leading-relaxed">
                                 <span className="font-bold text-slate-600">Instrucciones:</span>{' '}
-                                <span className="font-bold text-slate-600">1.</span> Exporta el CSV con tu inventario.{' '}
+                                <span className="font-bold text-slate-600">1.</span> Descarga el inventario.{' '}
                                 <span className="font-bold text-slate-600">2.</span> En Excel llena la columna <code>stock_nuevo</code> con lo que contaste; no modifiques la columna <code>sku</code>. Guarda como CSV.{' '}
-                                <span className="font-bold text-slate-600">3.</span> Cárgalo aquí: solo se aplican las filas cuyo stock cambió y cada ajuste queda registrado en movimientos de inventario.
+                                <span className="font-bold text-slate-600">3.</span> Súbelo aquí: solo se aplican las filas cuyo stock cambió y cada ajuste queda registrado en movimientos de inventario.
                             </p>
                         ) : (
                             <p className="text-xs text-slate-500 leading-relaxed">
                                 <span className="font-bold text-slate-600">Instrucciones:</span>{' '}
-                                <span className="font-bold text-slate-600">1.</span> Exporta el catálogo completo.{' '}
+                                <span className="font-bold text-slate-600">1.</span> Descarga el catálogo completo.{' '}
                                 <span className="font-bold text-slate-600">2.</span> En Excel edita precios, nombres, categorías o stock, y agrega filas nuevas con su SKU (la categoría se crea sola si no existe). Guarda como CSV.{' '}
-                                <span className="font-bold text-slate-600">3.</span> Cárgalo aquí: los productos existentes se actualizan por SKU y los nuevos se crean automáticamente.
+                                <span className="font-bold text-slate-600">3.</span> Súbelo aquí: los productos existentes se actualizan por SKU y los nuevos se crean automáticamente.
                             </p>
                         )}
                     </div>

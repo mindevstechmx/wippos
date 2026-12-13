@@ -37,9 +37,9 @@ export const Help: React.FC = () => {
                 <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
                     <ol className="list-decimal list-inside space-y-2">
                         <li>Elige el alcance: <strong>Todo el inventario</strong> o <strong>Por categoría</strong>. Para inventarios grandes conviene contar por secciones (ej. “Zapatos” primero, luego “Ropa”).</li>
-                        <li>Presiona <strong>Exportar CSV</strong>. Se genera un archivo con los productos elegidos.</li>
+                        <li>Presiona <strong>Descargar inventario</strong>. Se genera un archivo con los productos elegidos.</li>
                         <li>Abre el archivo en Excel y llena la columna <code className="bg-slate-100 px-1 rounded">stock_nuevo</code> con lo que contaste físicamente. Las filas que no cambies se ignoran al importar.</li>
-                        <li>Guarda el archivo como CSV y presiona <strong>Cargar archivo</strong> en la misma ventana.</li>
+                        <li>Guarda el archivo como CSV y presiona <strong>Subir y aplicar</strong> en la misma ventana.</li>
                         <li>Verás la lista de productos actualizados con su stock anterior y nuevo. El resto del catálogo no se toca.</li>
                     </ol>
                     <p className="text-slate-500">
@@ -83,9 +83,9 @@ export const Help: React.FC = () => {
                 <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
                     <ol className="list-decimal list-inside space-y-2">
                         <li>En el modal <strong>Actualizar Inventario</strong>, elige la pestaña <strong>Catálogo completo</strong>.</li>
-                        <li>Presiona <strong>Exportar CSV</strong>: incluye todos los campos (nombre, categoría, precios, stock, unidad, etc.).</li>
+                        <li>Presiona <strong>Descargar catálogo</strong>: incluye todos los campos (nombre, categoría, precios, stock, unidad, etc.).</li>
                         <li>En Excel edita lo que necesites y <strong>agrega filas al final</strong> para los productos nuevos, con un SKU que no exista.</li>
-                        <li>Guarda como CSV y presiona <strong>Cargar archivo</strong>.</li>
+                        <li>Guarda como CSV y presiona <strong>Subir y aplicar</strong>.</li>
                         <li>Los productos existentes se actualizan por SKU y los nuevos se crean automáticamente. Si escribes una categoría que no existe, también se crea.</li>
                     </ol>
                     <p className="text-slate-500">
