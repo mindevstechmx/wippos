@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, FolderUp, FileSpreadsheet, X, CircleHelp } from 'lucide-react';
+import { Download, FolderUp, FileSpreadsheet, X } from 'lucide-react';
 import { cleanIpcError } from '@/utils/ipcError';
 
 type Mode = 'stock' | 'catalog';
@@ -181,22 +181,9 @@ export const BulkInventoryUpdateModal: React.FC<BulkInventoryUpdateModalProps> =
                         <h2 className="text-xl font-black text-slate-800">Actualizar inventario</h2>
                         <p className="text-slate-500 mt-0.5 text-xs">Ajusta el stock o administra el catálogo desde Excel.</p>
                     </div>
-                    <div className="flex items-center gap-1">
-                        <button
-                            onClick={() => {
-                                onClose();
-                                window.location.hash = '#/help';
-                            }}
-                            disabled={isBusy}
-                            className="p-2 rounded-xl text-slate-400 hover:text-primary hover:bg-slate-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                            title="Ver guía de ayuda"
-                        >
-                            <CircleHelp size={20} />
-                        </button>
-                        <button onClick={handleClose} disabled={isBusy} className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
-                            <X size={20} />
-                        </button>
-                    </div>
+                    <button onClick={handleClose} disabled={isBusy} className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                        <X size={20} />
+                    </button>
                 </div>
 
                 <div className="p-5 pt-4 overflow-y-auto flex flex-col gap-3">
