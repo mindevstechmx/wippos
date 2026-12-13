@@ -1,0 +1,37 @@
+services:
+  wippos-admin-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.admin-web
+    container_name: wippos-admin-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ADMIN_HOST: ${ADMIN_HOST:-0.0.0.0}
+      ADMIN_PORT: ${ADMIN_PORT:-8787}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      REPORTS_API_KEY: ${REPORTS_API_KEY}
+      ADMIN_AUTH_SECRET: ${ADMIN_AUTH_SECRET}
+      ADMIN_DATA_DIR: ${ADMIN_DATA_DIR:-/app/admin-data}
+    volumes:
+      - ./admin-data:/app/admin-data
+    networks:
+      - default
+      - coolify
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.wippos-admin-http.entrypoints=http
+      - traefik.http.routers.wippos-admin-http.rule=Host(`wippos.76.13.26.191.sslip.io`)
+      - traefik.http.routers.wippos-admin-http.middlewares=redirect-to-https
+      - traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https
+      - traefik.http.routers.wippos-admin-https.entrypoints=https
+      - traefik.http.routers.wippos-admin-https.rule=Host(`wippos.76.13.26.191.sslip.io`)
+      - traefik.http.routers.wippos-admin-https.tls=true
+      - traefik.http.routers.wippos-admin-https.tls.certresolver=letsencrypt
+      - traefik.http.services.wippos-admin.loadbalancer.server.port=8787
+
+networks:
+  coolify:
+    external: true

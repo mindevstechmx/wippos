@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  username  String   @unique
+  password  String
+  role      String   // SuperAdmin, Admin, Cajero
+  pinHash   String   @default("")
+  active    Boolean  @default(true)
+  canDiscount    Boolean @default(false)
+  canChangePrice Boolean @default(false)
+  canReturn      Boolean @default(true)
+  canVoidSale    Boolean @default(false)
+  canCashInOut   Boolean @default(false)
+  canViewHistory Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sales     Sale[]
+  shifts    Shift[]
+  cashMovements CashMovement[] @relation("CashMovementActor")
+  cashAuthorizations CashMovement[] @relation("CashMovementAuthorizedBy")
+  auditEvents AuditEvent[] @relation("AuditActor")
+  auditAuthorizations AuditEvent[] @relation("AuditAuthorizedBy")
+}
+
+model Product {
+  id              String   @id @default(uuid())
+  sku             String   @unique
+  name            String
+  categoryId      String?
+  purchasePrice   Float
+  salePrice       Float
+  stock           Float
+  decimalQuantity Boolean  @default(false)
+  saleUnit        String   @default("PIECES")
+  lowStockThreshold Float?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  category        Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  saleItems       SaleItem[]
+  inventoryMoves  InventoryMovement[]
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  slug      String    @unique
+  color     String    @default("#3b82f6")
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Sale {
+  id            String     @id @default(uuid())
+  folio         Int        @unique
+  userId        String?
+  customerId    String?
+  cashierName   String?
+  timestamp     DateTime   @default(now())
+  subtotal      Float
+  taxes         Float
+  total         Float
+  pendingAmount Float      @default(0)
+  paymentMethod String
+  paymentReference String?
+  status        String     @default("NORMAL") // NORMAL, VOID
+  voidedAt      DateTime?
+  voidReason    String?
+  voidedByUserId String?
+  voidAuthorizedByUserId String?
+  shiftId       String?
+  syncStatus    String     @default("PENDING") // PENDING, SYNCED
+  items         SaleItem[]
+  returns       SaleReturn[]
+  user          User?      @relation(fields: [userId], references: [id])
+  customer      Customer?  @relation(fields: [customerId], references: [id])
+  shift         Shift?     @relation(fields: [shiftId], references: [id])
+  voidRecord    VoidSale?
+
+  @@index([timestamp])
+  @@index([status, timestamp])
+  @@index([shiftId, timestamp])
+  @@index([customerId, timestamp])
+}
+
+model SaleItem {
+  id        String  @id @default(uuid())
+  saleId    String
+  productId String
+  quantity      Float
+  unit          String @default("PIECES")
+  price         Float
+  purchasePrice Float   @default(0)
+  total         Float
+  sale      Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+  returnItems SaleReturnItem[]
+}
+
+model SaleReturn {
+  id            String           @id @default(uuid())
+  saleId         String
+  reason         String
+  note           String?
+  totalReturned  Float
+  createdBy      String?
+  shiftId        String?
+  paymentMethod  String?
+  createdAt      DateTime         @default(now())
+  sale           Sale             @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  items          SaleReturnItem[]
+  shift          Shift?           @relation(fields: [shiftId], references: [id])
+
+  @@index([createdAt])
+  @@index([saleId, createdAt])
+  @@index([shiftId, createdAt])
+}
+
+model SaleReturnItem {
+  id           String     @id @default(uuid())
+  saleReturnId String
+  saleItemId   String
+  quantity     Float
+  total        Float
+  saleReturn   SaleReturn @relation(fields: [saleReturnId], references: [id], onDelete: Cascade)
+  saleItem     SaleItem   @relation(fields: [saleItemId], references: [id], onDelete: Cascade)
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String?
+  notes     String?
+  active    Boolean  @default(true)
+  credit    Credit?
+  sales     Sale[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Credit {
+  id             String          @id @default(uuid())
+  customerId     String          @unique
+  pendingBalance Float
+  creditLimit    Float
+  customer       Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  payments       CreditPayment[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model CreditPayment {
+  id        String   @id @default(uuid())
+  creditId  String
+  amount    Float
+  timestamp DateTime @default(now())
+  credit    Credit   @relation(fields: [creditId], references: [id], onDelete: Cascade)
+
+  @@index([creditId, timestamp])
+}
+
+model Expense {
+  id              String   @id @default(uuid())
+  concept         String
+  amount          Float
+  date            DateTime @default(now())
+  categoryId      String
+  ticketPhotoPath String?
+
+  @@index([date])
+  @@index([categoryId, date])
+}
+
+model Config {
+  id           String @id @default(uuid())
+  branchId     String @unique
+  apiKey       String
+  installationCompleted Boolean @default(false)
+  installedAt  DateTime?
+  ticketHeader String
+  ticketFooter String
+  themeColors    String // JSON string mapped to UI variables
+  currencySymbol String @default("$")
+  decimalLocale  String @default("es-MX")
+  businessName   String?
+  businessPhone  String?
+  businessAddress String?
+  businessRfc    String?
+  updatedAt      DateTime @updatedAt
+}
+
+model InventoryMovement {
+  id          String   @id @default(uuid())
+  productId   String
+  quantity    Float
+  movementType String  @default("RESTOCK") // SALE, RETURN, VOID, RESTOCK, ADJUSTMENT_IN, ADJUSTMENT_OUT
+  reason      String?
+  unit        String   @default("PIECES")
+  userId      String?  // Who did the movement
+  relatedSaleId String?
+  relatedReturnId String?
+  shiftId     String?
+  date        DateTime @default(now())
+  syncStatus  String   @default("PENDING") // PENDING, SYNCED
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([date])
+  @@index([productId, date])
+  @@index([relatedSaleId])
+  @@index([shiftId, date])
+}
+
+model Shift {
+  id             String   @id @default(uuid())
+  userId         String
+  openedAt       DateTime @default(now())
+  closedAt       DateTime?
+  openingFloat   Float
+  closingCount   Float?
+  expectedCash   Float?
+  difference     Float?
+  status         String   @default("OPEN") // OPEN, CLOSED
+  notes          String?
+  user           User     @relation(fields: [userId], references: [id])
+  sales          Sale[]
+  returns        SaleReturn[]
+  cashMovements  CashMovement[]
+  auditEvents    AuditEvent[]
+
+  @@index([status, openedAt])
+  @@index([userId, openedAt])
+  @@index([closedAt])
+}
+
+model CashMovement {
+  id               String   @id @default(uuid())
+  shiftId          String
+  actorUserId      String
+  authorizedByUserId String?
+  type             String   // CASH_IN, CASH_OUT
+  amount           Float
+  reason           String
+  createdAt        DateTime @default(now())
+  shift            Shift    @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  actor            User     @relation("CashMovementActor", fields: [actorUserId], references: [id])
+  authorizedBy     User?    @relation("CashMovementAuthorizedBy", fields: [authorizedByUserId], references: [id])
+
+  @@index([createdAt])
+  @@index([shiftId, createdAt])
+  @@index([type, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model AuditEvent {
+  id                String   @id @default(uuid())
+  type              String
+  message           String
+  actorUserId       String?
+  authorizedByUserId String?
+  entityType        String?
+  entityId          String?
+  shiftId           String?
+  details           String?
+  createdAt         DateTime @default(now())
+  actor             User?    @relation("AuditActor", fields: [actorUserId], references: [id])
+  authorizedBy      User?    @relation("AuditAuthorizedBy", fields: [authorizedByUserId], references: [id])
+  shift             Shift?   @relation(fields: [shiftId], references: [id])
+
+  @@index([createdAt])
+  @@index([type, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([shiftId, createdAt])
+}
+
+model VoidSale {
+  id                String   @id @default(uuid())
+  saleId            String   @unique
+  reason            String
+  createdByUserId   String?
+  authorizedByUserId String?
+  createdAt         DateTime @default(now())
+  sale              Sale     @relation(fields: [saleId], references: [id], onDelete: Cascade)
+}

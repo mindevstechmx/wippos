@@ -1,0 +1,68 @@
+# Ultimate Operational & Analytics Suite Implementation Plan
+
+This plan details the steps required to finalize the core "WebPOS" functionality, integrating weighable products, utility calculations, an advanced checkout modal, and automated self-healing mechanisms.
+
+## User Review Required
+> [!IMPORTANT]
+> - For calculating the **Net Utility**, I will add `purchasePrice` to `SaleItem` in the Prisma schema to historically freeze the cost at the time of sale. This ensures accurate profit calculations even if the product's cost changes in the future.
+> - For the charts, if NO charting library like `recharts` or `chart.js` is installed, I will construct a native HTML/CSS bar chart to avoid introducing extra heavy dependencies unless you specifically request `recharts` to be installed.
+
+## Proposed Changes
+
+### Database & Prisma Schema ([schema.prisma](file:///home/sheri/Desarrollo/WebPos/prisma/schema.prisma))
+- **[MODIFY]** [schema.prisma](file:///home/sheri/Desarrollo/WebPos/prisma/schema.prisma):
+  - Add `purchasePrice Float @default(0)` to `SaleItem` model to track cost at the time of sale.
+  - Modify `Config` to include `currencySymbol String @default("$")` and `decimalLocale String @default("es-MX")`.
+- **[MODIFY]** [src/db/seed.ts](file:///home/sheri/Desarrollo/WebPos/src/db/seed.ts):
+  - Update seed data generation to include `decimalQuantity` = true for bulk items (e.g., Jamón, Tomate).
+  - Seed historical `Expense` entries to allow generating utility reports.
+
+---
+
+### Backend & IPC Channels ([electron/main.ts](file:///home/sheri/Desarrollo/WebPos/electron/main.ts) & [electron/preload.ts](file:///home/sheri/Desarrollo/WebPos/electron/preload.ts))
+- **[MODIFY]** [electron/main.ts](file:///home/sheri/Desarrollo/WebPos/electron/main.ts) & [electron/preload.ts](file:///home/sheri/Desarrollo/WebPos/electron/preload.ts):
+  - Implement **Self-Healing / Auto-Backup**: Upon application startup, verify the SQLite DB file exists. Perform an automatic backup (copy `dev.db` to a `.logs/backup` folder) before initializing Prisma.
+  - Add `get-utility-report` IPC: Calculate Gross Utility mathematically (sum of [(price - purchasePrice) * quantity](file:///home/sheri/Desarrollo/WebPos/src/App.tsx#8-67)) and Net Utility (Gross Utility - `Expense` sums for the period). Return top 10 products by margin.
+  - Add/Refactor `process-sale`: Handle checkout with Cash/Card/Transfer, calculating change if cash.
+  - Add `get-inventory-status` IPC: Return metrics for the Dashboard.
+  - Add `get-config` / `update-config` IPCs for currency and locale settings.
+
+---
+
+### Frontend Components
+
+#### Bulk Products & POS ([src/components/POS.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/POS.tsx) & [ProductsCatalog.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/ProductsCatalog.tsx))
+- **[MODIFY]** [src/components/ProductsCatalog.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/ProductsCatalog.tsx): Add a toggle inside the 'Add/Edit Product' modal: "¿Se vende a granel / por peso?" mapped to `decimalQuantity`.
+- **[MODIFY]** [src/components/POS.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/POS.tsx):
+  - When a product is clicked on the grid, check its `decimalQuantity` property.
+  - If true, display a **Mini-Modal** requesting the exact quantity (e.g., 0.550) using an on-screen numpad or direct input.
+  - Add to cart with fractional logic and correctly computed totals.
+
+#### Sales Finalization & Ticket ([src/components/POS.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/POS.tsx))
+- **[MODIFY]** [src/components/POS.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/POS.tsx):
+  - Upon clicking "Cobrar", open a **Checkout Modal**.
+  - Provide Tabs/Buttons for Cash, Card, and Transfer.
+  - If Cash, allow entering `Tendered Amount` and display `Change Due`.
+  - Finalize sale via the new `process-sale` IPC.
+  - The generated ticket UI (or mock print dispatch) will format bulk products explicitly (ex. `0.250 kg x $100.00 = $25.00`).
+
+#### Analytics & Reports ([src/components/Dashboard.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/Dashboard.tsx) & `/reports`)
+- **[NEW]** `src/components/Reports.tsx` (Route `/reports`):
+  - Add a dedicated Utility Report section.
+  - Fetch data from `get-utility-report`.
+  - Render a Comparative Bar Chart (Income vs Costs vs Net Utility).
+  - Render a Table listing the "Top 10 High Margin Products".
+- **[MODIFY]** [src/components/Dashboard.tsx](file:///home/sheri/Desarrollo/WebPos/src/components/Dashboard.tsx):
+  - Integrate "Real Profit" estimated today directly on the main metrics cards.
+- **[MODIFY]** [src/App.tsx](file:///home/sheri/Desarrollo/WebPos/src/App.tsx): Add `/reports` to the navigation sidebar.
+
+## Verification Plan
+
+### Automated Tests
+- Type checking: Run `npm run typecheck` to ensure no Typescript compilation errors arise from schema changes.
+
+### Manual Verification
+1. **Bulk Purchase Flow**: Go to the POS, click on a bulk item ("Jamón"), enter `0.250` on the mini modal, and verify the cart total accurately reflects `0.25 * price`.
+2. **Checkout Flow**: Complete the sale via the "Cobrar" modal. Input an amount larger than the total and verify "Cambio" (Change) is exact.
+3. **Analytics**: Navigate to `/reports` and confirm the charts load with mocked seeded data, verifying that `Sales Proceeds - Expenses` matches the calculated Net Utility.
+4. **Self-Healing**: Check terminal output upon startup; look for "Database backup created successfully."

@@ -1,0 +1,801 @@
+sku,nombre,categoria,precio_compra,precio_venta,stock,permite_fraccionado,unidad_venta,stock_bajo,activo
+BOTA-0001,Bota hule gris #2,Bota de hule,108.50,146.48,9,no,Piezas,3,si
+BOTA-0002,Bota vaquera corta #3,Bota vaquera,122.00,173.24,18,no,Piezas,4,si
+BOTI-0003,Botín premium #4,Botín,135.50,201.90,27,no,Piezas,5,si
+TENI-0004,Tenis casual negra #5,Tenis casual,147.00,229.32,36,no,Piezas,6,si
+TENI-0005,Tenis deportivo gris #6,Tenis deportivo,160.50,261.62,45,no,Piezas,7,si
+ZAPA-0006,Zapato escolar corta #7,Zapato escolar,174.00,295.80,54,no,Piezas,8,si
+ZAPA-0007,Zapato casual premium #8,Zapato casual,187.50,331.88,63,no,Piezas,9,si
+ZAPA-0008,Zapato vestir negra #9,Zapato vestir,199.00,366.16,72,no,Piezas,10,si
+SAND-0009,Sandalia gris #10,Sandalia,212.50,272.00,81,si,Pares,11,si
+PANT-0010,Pantufla corta #11,Pantufla,226.00,305.10,90,no,Piezas,2,si
+MOCA-0011,Mocasín premium #12,Mocasín,239.50,340.09,99,no,Piezas,3,si
+ALPA-0012,Alpargata negra #13,Alpargata,251.00,373.99,108,no,Piezas,4,si
+TACO-0013,Tacón gris #14,Tacón,264.50,412.62,117,no,Piezas,5,si
+BALE-0014,Balerina corta #15,Balerina,278.00,453.14,6,no,Piezas,6,si
+CHAN-0015,Chancla premium #16,Chancla,291.50,495.55,15,si,Pares,7,si
+MULE-0016,Mule negra #17,Mule,303.00,536.31,24,no,Piezas,8,si
+CROC-0017,Croc gris #18,Croc,316.50,582.36,33,no,Piezas,9,si
+INDU-0018,Bota industrial corta #19,Industrial,330.00,422.40,42,no,Piezas,10,si
+SEND-0019,Bota senderismo premium #20,Senderismo,343.50,463.73,51,no,Piezas,11,si
+TRAB-0020,Zapato trabajo negra #21,Trabajo,355.00,504.10,60,no,Piezas,2,si
+BOTA-0021,Bota hule gris #22,Bota de hule,368.50,549.06,69,no,Piezas,3,si
+BOTA-0022,Bota vaquera corta #23,Bota vaquera,382.00,595.92,78,no,Piezas,4,si
+BOTI-0023,Botín premium #24,Botín,395.50,644.67,87,no,Piezas,5,si
+TENI-0024,Tenis casual negra #25,Tenis casual,407.00,691.90,96,no,Piezas,6,si
+TENI-0025,Tenis deportivo gris #26,Tenis deportivo,420.50,744.28,105,no,Piezas,7,si
+ZAPA-0026,Zapato escolar corta #27,Zapato escolar,434.00,798.56,114,no,Piezas,8,si
+ZAPA-0027,Zapato casual premium #28,Zapato casual,447.50,572.80,3,si,Piezas,9,si
+ZAPA-0028,Zapato vestir negra #29,Zapato vestir,459.00,619.65,12,no,Piezas,10,si
+SAND-0029,Sandalia gris #30,Sandalia,472.50,670.95,21,si,Pares,11,si
+PANT-0030,Pantufla corta #31,Pantufla,486.00,724.14,30,no,Piezas,2,si
+MOCA-0031,Mocasín premium #32,Mocasín,499.50,779.22,39,no,Piezas,3,si
+ALPA-0032,Alpargata negra #33,Alpargata,511.00,832.93,48,no,Piezas,4,si
+TACO-0033,Tacón gris #34,Tacón,524.50,891.65,57,no,Piezas,5,si
+BALE-0034,Balerina corta #35,Balerina,538.00,952.26,66,no,Piezas,6,si
+CHAN-0035,Chancla premium #36,Chancla,551.50,1014.76,75,si,Pares,7,si
+MULE-0036,Mule negra #37,Mule,563.00,720.64,84,no,Piezas,8,si
+CROC-0037,Croc gris #38,Croc,576.50,778.28,93,no,Piezas,9,no
+INDU-0038,Bota industrial corta #39,Industrial,590.00,837.80,102,no,Piezas,10,si
+SEND-0039,Bota senderismo premium #40,Senderismo,603.50,899.22,111,no,Piezas,11,si
+TRAB-0040,Zapato trabajo negra #41,Trabajo,615.00,959.40,0,no,Piezas,2,si
+BOTA-0041,Bota hule gris #42,Bota de hule,628.50,1024.46,9,no,Piezas,3,si
+BOTA-0042,Bota vaquera corta #43,Bota vaquera,642.00,1091.40,18,no,Piezas,4,si
+BOTI-0043,Botín premium #44,Botín,655.50,1160.23,27,no,Piezas,5,si
+TENI-0044,Tenis casual negra #45,Tenis casual,667.00,1227.28,36,no,Piezas,6,si
+TENI-0045,Tenis deportivo gris #46,Tenis deportivo,680.50,871.04,45,no,Piezas,7,si
+ZAPA-0046,Zapato escolar corta #47,Zapato escolar,694.00,936.90,54,no,Piezas,8,si
+ZAPA-0047,Zapato casual premium #48,Zapato casual,707.50,1004.65,63,no,Piezas,9,si
+ZAPA-0048,Zapato vestir negra #49,Zapato vestir,719.00,1071.31,72,no,Piezas,10,si
+SAND-0049,Sandalia gris #50,Sandalia,732.50,1142.70,81,si,Pares,11,si
+PANT-0050,Pantufla corta #51,Pantufla,746.00,1215.98,90,no,Piezas,2,si
+MOCA-0051,Mocasín premium #52,Mocasín,759.50,1291.15,99,no,Piezas,3,si
+ALPA-0052,Alpargata negra #53,Alpargata,771.00,1364.67,108,no,Piezas,4,si
+TACO-0053,Tacón gris #54,Tacón,784.50,1443.48,117,no,Piezas,5,si
+BALE-0054,Balerina corta #55,Balerina,798.00,1021.44,6,si,Piezas,6,si
+CHAN-0055,Chancla premium #56,Chancla,811.50,1095.53,15,si,Pares,7,si
+MULE-0056,Mule negra #57,Mule,103.00,146.26,24,no,Piezas,8,si
+CROC-0057,Croc gris #58,Croc,116.50,173.59,33,no,Piezas,9,si
+INDU-0058,Bota industrial corta #59,Industrial,130.00,202.80,42,no,Piezas,10,si
+SEND-0059,Bota senderismo premium #60,Senderismo,143.50,233.91,51,no,Piezas,11,si
+TRAB-0060,Zapato trabajo negra #61,Trabajo,155.00,263.50,60,no,Piezas,2,si
+BOTA-0061,Bota hule gris #62,Bota de hule,168.50,298.25,69,no,Piezas,3,si
+BOTA-0062,Bota vaquera corta #63,Bota vaquera,182.00,334.88,78,no,Piezas,4,si
+BOTI-0063,Botín premium #64,Botín,195.50,250.24,87,no,Piezas,5,si
+TENI-0064,Tenis casual negra #65,Tenis casual,207.00,279.45,96,no,Piezas,6,si
+TENI-0065,Tenis deportivo gris #66,Tenis deportivo,220.50,313.11,105,no,Piezas,7,si
+ZAPA-0066,Zapato escolar corta #67,Zapato escolar,234.00,348.66,114,no,Piezas,8,si
+ZAPA-0067,Zapato casual premium #68,Zapato casual,247.50,386.10,3,no,Piezas,9,si
+ZAPA-0068,Zapato vestir negra #69,Zapato vestir,259.00,422.17,12,no,Piezas,10,si
+SAND-0069,Sandalia gris #70,Sandalia,272.50,463.25,21,si,Pares,11,si
+PANT-0070,Pantufla corta #71,Pantufla,286.00,506.22,30,no,Piezas,2,si
+MOCA-0071,Mocasín premium #72,Mocasín,299.50,551.08,39,no,Piezas,3,si
+ALPA-0072,Alpargata negra #73,Alpargata,311.00,398.08,48,no,Piezas,4,si
+TACO-0073,Tacón gris #74,Tacón,324.50,438.08,57,no,Piezas,5,si
+BALE-0074,Balerina corta #75,Balerina,338.00,479.96,66,no,Piezas,6,no
+CHAN-0075,Chancla premium #76,Chancla,351.50,523.74,75,si,Pares,7,si
+MULE-0076,Mule negra #77,Mule,363.00,566.28,84,no,Piezas,8,si
+CROC-0077,Croc gris #78,Croc,376.50,613.70,93,no,Piezas,9,si
+INDU-0078,Bota industrial corta #79,Industrial,390.00,663.00,102,no,Piezas,10,si
+SEND-0079,Bota senderismo premium #80,Senderismo,403.50,714.20,111,no,Piezas,11,si
+TRAB-0080,Zapato trabajo negra #81,Trabajo,415.00,763.60,0,no,Piezas,2,si
+BOTA-0081,Bota hule gris #82,Bota de hule,428.50,548.48,9,si,Piezas,3,si
+BOTA-0082,Bota vaquera corta #83,Bota vaquera,442.00,596.70,18,no,Piezas,4,si
+BOTI-0083,Botín premium #84,Botín,455.50,646.81,27,no,Piezas,5,si
+TENI-0084,Tenis casual negra #85,Tenis casual,467.00,695.83,36,no,Piezas,6,si
+TENI-0085,Tenis deportivo gris #86,Tenis deportivo,480.50,749.58,45,no,Piezas,7,si
+ZAPA-0086,Zapato escolar corta #87,Zapato escolar,494.00,805.22,54,no,Piezas,8,si
+ZAPA-0087,Zapato casual premium #88,Zapato casual,507.50,862.75,63,no,Piezas,9,si
+ZAPA-0088,Zapato vestir negra #89,Zapato vestir,519.00,918.63,72,no,Piezas,10,si
+SAND-0089,Sandalia gris #90,Sandalia,532.50,979.80,81,si,Pares,11,si
+PANT-0090,Pantufla corta #91,Pantufla,546.00,698.88,90,no,Piezas,2,si
+MOCA-0091,Mocasín premium #92,Mocasín,559.50,755.33,99,no,Piezas,3,si
+ALPA-0092,Alpargata negra #93,Alpargata,571.00,810.82,108,no,Piezas,4,si
+TACO-0093,Tacón gris #94,Tacón,584.50,870.90,117,no,Piezas,5,si
+BALE-0094,Balerina corta #95,Balerina,598.00,932.88,6,no,Piezas,6,si
+CHAN-0095,Chancla premium #96,Chancla,611.50,996.75,15,si,Pares,7,si
+MULE-0096,Mule negra #97,Mule,623.00,1059.10,24,no,Piezas,8,si
+CROC-0097,Croc gris #98,Croc,636.50,1126.61,33,no,Piezas,9,si
+INDU-0098,Bota industrial corta #99,Industrial,650.00,1196.00,42,no,Piezas,10,si
+SEND-0099,Bota senderismo premium #100,Senderismo,663.50,849.28,51,no,Piezas,11,si
+TRAB-0100,Zapato trabajo negra #101,Trabajo,675.00,911.25,60,no,Piezas,2,si
+BOTA-0101,Bota hule gris #102,Bota de hule,688.50,977.67,69,no,Piezas,3,si
+BOTA-0102,Bota vaquera corta #103,Bota vaquera,702.00,1045.98,78,no,Piezas,4,si
+BOTI-0103,Botín premium #104,Botín,715.50,1116.18,87,no,Piezas,5,si
+TENI-0104,Tenis casual negra #105,Tenis casual,727.00,1185.01,96,no,Piezas,6,si
+TENI-0105,Tenis deportivo gris #106,Tenis deportivo,740.50,1258.85,105,no,Piezas,7,si
+ZAPA-0106,Zapato escolar corta #107,Zapato escolar,754.00,1334.58,114,no,Piezas,8,si
+ZAPA-0107,Zapato casual premium #108,Zapato casual,767.50,1412.20,3,no,Piezas,9,si
+ZAPA-0108,Zapato vestir negra #109,Zapato vestir,779.00,997.12,12,si,Piezas,10,si
+SAND-0109,Sandalia gris #110,Sandalia,792.50,1069.88,21,si,Pares,11,si
+PANT-0110,Pantufla corta #111,Pantufla,806.00,1144.52,30,no,Piezas,2,si
+MOCA-0111,Mocasín premium #112,Mocasín,99.50,148.25,39,no,Piezas,3,no
+ALPA-0112,Alpargata negra #113,Alpargata,111.00,173.16,48,no,Piezas,4,si
+TACO-0113,Tacón gris #114,Tacón,124.50,202.94,57,no,Piezas,5,si
+BALE-0114,Balerina corta #115,Balerina,138.00,234.60,66,no,Piezas,6,si
+CHAN-0115,Chancla premium #116,Chancla,151.50,268.16,75,si,Pares,7,si
+MULE-0116,Mule negra #117,Mule,163.00,299.92,84,no,Piezas,8,si
+CROC-0117,Croc gris #118,Croc,176.50,225.92,93,no,Piezas,9,si
+INDU-0118,Bota industrial corta #119,Industrial,190.00,256.50,102,no,Piezas,10,si
+SEND-0119,Bota senderismo premium #120,Senderismo,203.50,288.97,111,no,Piezas,11,si
+TRAB-0120,Zapato trabajo negra #121,Trabajo,215.00,320.35,0,no,Piezas,2,si
+BOTA-0121,Bota hule gris #122,Bota de hule,228.50,356.46,9,no,Piezas,3,si
+BOTA-0122,Bota vaquera corta #123,Bota vaquera,242.00,394.46,18,no,Piezas,4,si
+BOTI-0123,Botín premium #124,Botín,255.50,434.35,27,no,Piezas,5,si
+TENI-0124,Tenis casual negra #125,Tenis casual,267.00,472.59,36,no,Piezas,6,si
+TENI-0125,Tenis deportivo gris #126,Tenis deportivo,280.50,516.12,45,no,Piezas,7,si
+ZAPA-0126,Zapato escolar corta #127,Zapato escolar,294.00,376.32,54,no,Piezas,8,si
+ZAPA-0127,Zapato casual premium #128,Zapato casual,307.50,415.13,63,no,Piezas,9,si
+ZAPA-0128,Zapato vestir negra #129,Zapato vestir,319.00,452.98,72,no,Piezas,10,si
+SAND-0129,Sandalia gris #130,Sandalia,332.50,495.43,81,si,Pares,11,si
+PANT-0130,Pantufla corta #131,Pantufla,346.00,539.76,90,no,Piezas,2,si
+MOCA-0131,Mocasín premium #132,Mocasín,359.50,585.99,99,no,Piezas,3,si
+ALPA-0132,Alpargata negra #133,Alpargata,371.00,630.70,108,no,Piezas,4,si
+TACO-0133,Tacón gris #134,Tacón,384.50,680.57,117,no,Piezas,5,si
+BALE-0134,Balerina corta #135,Balerina,398.00,732.32,6,no,Piezas,6,si
+CHAN-0135,Chancla premium #136,Chancla,411.50,526.72,15,si,Pares,7,si
+MULE-0136,Mule negra #137,Mule,423.00,571.05,24,no,Piezas,8,si
+CROC-0137,Croc gris #138,Croc,436.50,619.83,33,no,Piezas,9,si
+INDU-0138,Bota industrial corta #139,Industrial,450.00,670.50,42,no,Piezas,10,si
+SEND-0139,Bota senderismo premium #140,Senderismo,463.50,723.06,51,no,Piezas,11,si
+TRAB-0140,Zapato trabajo negra #141,Trabajo,475.00,774.25,60,no,Piezas,2,si
+BOTA-0141,Bota hule gris #142,Bota de hule,488.50,830.45,69,no,Piezas,3,si
+BOTA-0142,Bota vaquera corta #143,Bota vaquera,502.00,888.54,78,no,Piezas,4,si
+BOTI-0143,Botín premium #144,Botín,515.50,948.52,87,no,Piezas,5,si
+TENI-0144,Tenis casual negra #145,Tenis casual,527.00,674.56,96,no,Piezas,6,si
+TENI-0145,Tenis deportivo gris #146,Tenis deportivo,540.50,729.68,105,no,Piezas,7,si
+ZAPA-0146,Zapato escolar corta #147,Zapato escolar,554.00,786.68,114,no,Piezas,8,si
+ZAPA-0147,Zapato casual premium #148,Zapato casual,567.50,845.58,3,no,Piezas,9,si
+ZAPA-0148,Zapato vestir negra #149,Zapato vestir,579.00,903.24,12,no,Piezas,10,no
+SAND-0149,Sandalia gris #150,Sandalia,592.50,965.78,21,si,Pares,11,si
+PANT-0150,Pantufla corta #151,Pantufla,606.00,1030.20,30,no,Piezas,2,si
+MOCA-0151,Mocasín premium #152,Mocasín,619.50,1096.52,39,no,Piezas,3,si
+ALPA-0152,Alpargata negra #153,Alpargata,631.00,1161.04,48,no,Piezas,4,si
+TACO-0153,Tacón gris #154,Tacón,644.50,824.96,57,no,Piezas,5,si
+BALE-0154,Balerina corta #155,Balerina,658.00,888.30,66,no,Piezas,6,si
+CHAN-0155,Chancla premium #156,Chancla,671.50,953.53,75,si,Pares,7,si
+MULE-0156,Mule negra #157,Mule,683.00,1017.67,84,no,Piezas,8,si
+CROC-0157,Croc gris #158,Croc,696.50,1086.54,93,no,Piezas,9,si
+INDU-0158,Bota industrial corta #159,Industrial,710.00,1157.30,102,no,Piezas,10,si
+SEND-0159,Bota senderismo premium #160,Senderismo,723.50,1229.95,111,no,Piezas,11,si
+TRAB-0160,Zapato trabajo negra #161,Trabajo,735.00,1300.95,0,no,Piezas,2,si
+BOTA-0161,Bota hule gris #162,Bota de hule,748.50,1377.24,9,no,Piezas,3,si
+BOTA-0162,Bota vaquera corta #163,Bota vaquera,762.00,975.36,18,si,Piezas,4,si
+BOTI-0163,Botín premium #164,Botín,775.50,1046.93,27,no,Piezas,5,si
+TENI-0164,Tenis casual negra #165,Tenis casual,787.00,1117.54,36,no,Piezas,6,si
+TENI-0165,Tenis deportivo gris #166,Tenis deportivo,800.50,1192.74,45,no,Piezas,7,si
+ZAPA-0166,Zapato escolar corta #167,Zapato escolar,814.00,1269.84,54,no,Piezas,8,si
+ZAPA-0167,Zapato casual premium #168,Zapato casual,107.50,175.23,63,no,Piezas,9,si
+ZAPA-0168,Zapato vestir negra #169,Zapato vestir,119.00,202.30,72,no,Piezas,10,si
+SAND-0169,Sandalia gris #170,Sandalia,132.50,234.53,81,si,Pares,11,si
+PANT-0170,Pantufla corta #171,Pantufla,146.00,268.64,90,no,Piezas,2,si
+MOCA-0171,Mocasín premium #172,Mocasín,159.50,204.16,99,no,Piezas,3,si
+ALPA-0172,Alpargata negra #173,Alpargata,171.00,230.85,108,no,Piezas,4,si
+TACO-0173,Tacón gris #174,Tacón,184.50,261.99,117,no,Piezas,5,si
+BALE-0174,Balerina corta #175,Balerina,198.00,295.02,6,no,Piezas,6,si
+CHAN-0175,Chancla premium #176,Chancla,211.50,329.94,15,si,Pares,7,si
+MULE-0176,Mule negra #177,Mule,223.00,363.49,24,no,Piezas,8,si
+CROC-0177,Croc gris #178,Croc,236.50,402.05,33,no,Piezas,9,si
+INDU-0178,Bota industrial corta #179,Industrial,250.00,442.50,42,no,Piezas,10,si
+SEND-0179,Bota senderismo premium #180,Senderismo,263.50,484.84,51,no,Piezas,11,si
+TRAB-0180,Zapato trabajo negra #181,Trabajo,275.00,352.00,60,no,Piezas,2,si
+BOTA-0181,Bota hule gris #182,Bota de hule,288.50,389.48,69,no,Piezas,3,si
+BOTA-0182,Bota vaquera corta #183,Bota vaquera,302.00,428.84,78,no,Piezas,4,si
+BOTI-0183,Botín premium #184,Botín,315.50,470.09,87,no,Piezas,5,si
+TENI-0184,Tenis casual negra #185,Tenis casual,327.00,510.12,96,no,Piezas,6,si
+TENI-0185,Tenis deportivo gris #186,Tenis deportivo,340.50,555.01,105,no,Piezas,7,no
+ZAPA-0186,Zapato escolar corta #187,Zapato escolar,354.00,601.80,114,no,Piezas,8,si
+ZAPA-0187,Zapato casual premium #188,Zapato casual,367.50,650.48,3,no,Piezas,9,si
+ZAPA-0188,Zapato vestir negra #189,Zapato vestir,379.00,697.36,12,no,Piezas,10,si
+SAND-0189,Sandalia gris #190,Sandalia,392.50,502.40,21,si,Pares,11,si
+PANT-0190,Pantufla corta #191,Pantufla,406.00,548.10,30,no,Piezas,2,si
+MOCA-0191,Mocasín premium #192,Mocasín,419.50,595.69,39,no,Piezas,3,si
+ALPA-0192,Alpargata negra #193,Alpargata,431.00,642.19,48,no,Piezas,4,si
+TACO-0193,Tacón gris #194,Tacón,444.50,693.42,57,no,Piezas,5,si
+BALE-0194,Balerina corta #195,Balerina,458.00,746.54,66,no,Piezas,6,si
+CHAN-0195,Chancla premium #196,Chancla,471.50,801.55,75,si,Pares,7,si
+MULE-0196,Mule negra #197,Mule,483.00,854.91,84,no,Piezas,8,si
+CROC-0197,Croc gris #198,Croc,496.50,913.56,93,no,Piezas,9,si
+INDU-0198,Bota industrial corta #199,Industrial,510.00,652.80,102,no,Piezas,10,si
+SEND-0199,Bota senderismo premium #200,Senderismo,523.50,706.73,111,no,Piezas,11,si
+TRAB-0200,Zapato trabajo negra #201,Trabajo,535.00,759.70,0,no,Piezas,2,si
+BOTA-0201,Bota hule gris #202,Bota de hule,548.50,817.26,9,no,Piezas,3,si
+BOTA-0202,Bota vaquera corta #203,Bota vaquera,562.00,876.72,18,no,Piezas,4,si
+BOTI-0203,Botín premium #204,Botín,575.50,938.07,27,no,Piezas,5,si
+TENI-0204,Tenis casual negra #205,Tenis casual,587.00,997.90,36,no,Piezas,6,si
+TENI-0205,Tenis deportivo gris #206,Tenis deportivo,600.50,1062.88,45,no,Piezas,7,si
+ZAPA-0206,Zapato escolar corta #207,Zapato escolar,614.00,1129.76,54,no,Piezas,8,si
+ZAPA-0207,Zapato casual premium #208,Zapato casual,627.50,803.20,63,no,Piezas,9,si
+ZAPA-0208,Zapato vestir negra #209,Zapato vestir,639.00,862.65,72,no,Piezas,10,si
+SAND-0209,Sandalia gris #210,Sandalia,652.50,926.55,81,si,Pares,11,si
+PANT-0210,Pantufla corta #211,Pantufla,666.00,992.34,90,no,Piezas,2,si
+MOCA-0211,Mocasín premium #212,Mocasín,679.50,1060.02,99,no,Piezas,3,si
+ALPA-0212,Alpargata negra #213,Alpargata,691.00,1126.33,108,no,Piezas,4,si
+TACO-0213,Tacón gris #214,Tacón,704.50,1197.65,117,no,Piezas,5,si
+BALE-0214,Balerina corta #215,Balerina,718.00,1270.86,6,no,Piezas,6,si
+CHAN-0215,Chancla premium #216,Chancla,731.50,1345.96,15,si,Pares,7,si
+MULE-0216,Mule negra #217,Mule,743.00,951.04,24,si,Piezas,8,si
+CROC-0217,Croc gris #218,Croc,756.50,1021.28,33,no,Piezas,9,si
+INDU-0218,Bota industrial corta #219,Industrial,770.00,1093.40,42,no,Piezas,10,si
+SEND-0219,Bota senderismo premium #220,Senderismo,783.50,1167.41,51,no,Piezas,11,si
+TRAB-0220,Zapato trabajo negra #221,Trabajo,795.00,1240.20,60,no,Piezas,2,si
+BOTA-0221,Bota hule gris #222,Bota de hule,808.50,1317.86,69,no,Piezas,3,si
+BOTA-0222,Bota vaquera corta #223,Bota vaquera,102.00,173.40,78,no,Piezas,4,no
+BOTI-0223,Botín premium #224,Botín,115.50,204.44,87,no,Piezas,5,si
+TENI-0224,Tenis casual negra #225,Tenis casual,127.00,233.68,96,no,Piezas,6,si
+TENI-0225,Tenis deportivo gris #226,Tenis deportivo,140.50,179.84,105,no,Piezas,7,si
+ZAPA-0226,Zapato escolar corta #227,Zapato escolar,154.00,207.90,114,no,Piezas,8,si
+ZAPA-0227,Zapato casual premium #228,Zapato casual,167.50,237.85,3,no,Piezas,9,si
+ZAPA-0228,Zapato vestir negra #229,Zapato vestir,179.00,266.71,12,no,Piezas,10,si
+SAND-0229,Sandalia gris #230,Sandalia,192.50,300.30,21,si,Pares,11,si
+PANT-0230,Pantufla corta #231,Pantufla,206.00,335.78,30,no,Piezas,2,si
+MOCA-0231,Mocasín premium #232,Mocasín,219.50,373.15,39,no,Piezas,3,si
+ALPA-0232,Alpargata negra #233,Alpargata,231.00,408.87,48,no,Piezas,4,si
+TACO-0233,Tacón gris #234,Tacón,244.50,449.88,57,no,Piezas,5,si
+BALE-0234,Balerina corta #235,Balerina,258.00,330.24,66,no,Piezas,6,si
+CHAN-0235,Chancla premium #236,Chancla,271.50,366.53,75,si,Pares,7,si
+MULE-0236,Mule negra #237,Mule,283.00,401.86,84,no,Piezas,8,si
+CROC-0237,Croc gris #238,Croc,296.50,441.79,93,no,Piezas,9,si
+INDU-0238,Bota industrial corta #239,Industrial,310.00,483.60,102,no,Piezas,10,si
+SEND-0239,Bota senderismo premium #240,Senderismo,323.50,527.31,111,no,Piezas,11,si
+TRAB-0240,Zapato trabajo negra #241,Trabajo,335.00,569.50,0,no,Piezas,2,si
+BOTA-0241,Bota hule gris #242,Bota de hule,348.50,616.85,9,no,Piezas,3,si
+BOTA-0242,Bota vaquera corta #243,Bota vaquera,362.00,666.08,18,no,Piezas,4,si
+BOTI-0243,Botín premium #244,Botín,375.50,480.64,27,si,Piezas,5,si
+TENI-0244,Tenis casual negra #245,Tenis casual,387.00,522.45,36,no,Piezas,6,si
+TENI-0245,Tenis deportivo gris #246,Tenis deportivo,400.50,568.71,45,no,Piezas,7,si
+ZAPA-0246,Zapato escolar corta #247,Zapato escolar,414.00,616.86,54,no,Piezas,8,si
+ZAPA-0247,Zapato casual premium #248,Zapato casual,427.50,666.90,63,no,Piezas,9,si
+ZAPA-0248,Zapato vestir negra #249,Zapato vestir,439.00,715.57,72,no,Piezas,10,si
+SAND-0249,Sandalia gris #250,Sandalia,452.50,769.25,81,si,Pares,11,si
+PANT-0250,Pantufla corta #251,Pantufla,466.00,824.82,90,no,Piezas,2,si
+MOCA-0251,Mocasín premium #252,Mocasín,479.50,882.28,99,no,Piezas,3,si
+ALPA-0252,Alpargata negra #253,Alpargata,491.00,628.48,108,no,Piezas,4,si
+TACO-0253,Tacón gris #254,Tacón,504.50,681.08,117,no,Piezas,5,si
+BALE-0254,Balerina corta #255,Balerina,518.00,735.56,6,no,Piezas,6,si
+CHAN-0255,Chancla premium #256,Chancla,531.50,791.93,15,si,Pares,7,si
+MULE-0256,Mule negra #257,Mule,543.00,847.08,24,no,Piezas,8,si
+CROC-0257,Croc gris #258,Croc,556.50,907.10,33,no,Piezas,9,si
+INDU-0258,Bota industrial corta #259,Industrial,570.00,969.00,42,no,Piezas,10,si
+SEND-0259,Bota senderismo premium #260,Senderismo,583.50,1032.80,51,no,Piezas,11,no
+TRAB-0260,Zapato trabajo negra #261,Trabajo,595.00,1094.80,60,no,Piezas,2,si
+BOTA-0261,Bota hule gris #262,Bota de hule,608.50,778.88,69,no,Piezas,3,si
+BOTA-0262,Bota vaquera corta #263,Bota vaquera,622.00,839.70,78,no,Piezas,4,si
+BOTI-0263,Botín premium #264,Botín,635.50,902.41,87,no,Piezas,5,si
+TENI-0264,Tenis casual negra #265,Tenis casual,647.00,964.03,96,no,Piezas,6,si
+TENI-0265,Tenis deportivo gris #266,Tenis deportivo,660.50,1030.38,105,no,Piezas,7,si
+ZAPA-0266,Zapato escolar corta #267,Zapato escolar,674.00,1098.62,114,no,Piezas,8,si
+ZAPA-0267,Zapato casual premium #268,Zapato casual,687.50,1168.75,3,no,Piezas,9,si
+ZAPA-0268,Zapato vestir negra #269,Zapato vestir,699.00,1237.23,12,no,Piezas,10,si
+SAND-0269,Sandalia gris #270,Sandalia,712.50,1311.00,21,si,Pares,11,si
+PANT-0270,Pantufla corta #271,Pantufla,726.00,929.28,30,si,Piezas,2,si
+MOCA-0271,Mocasín premium #272,Mocasín,739.50,998.33,39,no,Piezas,3,si
+ALPA-0272,Alpargata negra #273,Alpargata,751.00,1066.42,48,no,Piezas,4,si
+TACO-0273,Tacón gris #274,Tacón,764.50,1139.11,57,no,Piezas,5,si
+BALE-0274,Balerina corta #275,Balerina,778.00,1213.68,66,no,Piezas,6,si
+CHAN-0275,Chancla premium #276,Chancla,791.50,1290.14,75,si,Pares,7,si
+MULE-0276,Mule negra #277,Mule,803.00,1365.10,84,no,Piezas,8,si
+CROC-0277,Croc gris #278,Croc,96.50,170.81,93,no,Piezas,9,si
+INDU-0278,Bota industrial corta #279,Industrial,110.00,202.40,102,no,Piezas,10,si
+SEND-0279,Bota senderismo premium #280,Senderismo,123.50,158.08,111,no,Piezas,11,si
+TRAB-0280,Zapato trabajo negra #281,Trabajo,135.00,182.25,0,no,Piezas,2,si
+BOTA-0281,Bota hule gris #282,Bota de hule,148.50,210.87,9,no,Piezas,3,si
+BOTA-0282,Bota vaquera corta #283,Bota vaquera,162.00,241.38,18,no,Piezas,4,si
+BOTI-0283,Botín premium #284,Botín,175.50,273.78,27,no,Piezas,5,si
+TENI-0284,Tenis casual negra #285,Tenis casual,187.00,304.81,36,no,Piezas,6,si
+TENI-0285,Tenis deportivo gris #286,Tenis deportivo,200.50,340.85,45,no,Piezas,7,si
+ZAPA-0286,Zapato escolar corta #287,Zapato escolar,214.00,378.78,54,no,Piezas,8,si
+ZAPA-0287,Zapato casual premium #288,Zapato casual,227.50,418.60,63,no,Piezas,9,si
+ZAPA-0288,Zapato vestir negra #289,Zapato vestir,239.00,305.92,72,no,Piezas,10,si
+SAND-0289,Sandalia gris #290,Sandalia,252.50,340.88,81,si,Pares,11,si
+PANT-0290,Pantufla corta #291,Pantufla,266.00,377.72,90,no,Piezas,2,si
+MOCA-0291,Mocasín premium #292,Mocasín,279.50,416.45,99,no,Piezas,3,si
+ALPA-0292,Alpargata negra #293,Alpargata,291.00,453.96,108,no,Piezas,4,si
+TACO-0293,Tacón gris #294,Tacón,304.50,496.34,117,no,Piezas,5,si
+BALE-0294,Balerina corta #295,Balerina,318.00,540.60,6,no,Piezas,6,si
+CHAN-0295,Chancla premium #296,Chancla,331.50,586.75,15,si,Pares,7,si
+MULE-0296,Mule negra #297,Mule,343.00,631.12,24,no,Piezas,8,no
+CROC-0297,Croc gris #298,Croc,356.50,456.32,33,si,Piezas,9,si
+INDU-0298,Bota industrial corta #299,Industrial,370.00,499.50,42,no,Piezas,10,si
+SEND-0299,Bota senderismo premium #300,Senderismo,383.50,544.57,51,no,Piezas,11,si
+TRAB-0300,Zapato trabajo negra #301,Trabajo,395.00,588.55,60,no,Piezas,2,si
+BOTA-0301,Bota hule gris #302,Bota de hule,408.50,637.26,69,no,Piezas,3,si
+BOTA-0302,Bota vaquera corta #303,Bota vaquera,422.00,687.86,78,no,Piezas,4,si
+BOTI-0303,Botín premium #304,Botín,435.50,740.35,87,no,Piezas,5,si
+TENI-0304,Tenis casual negra #305,Tenis casual,447.00,791.19,96,no,Piezas,6,si
+TENI-0305,Tenis deportivo gris #306,Tenis deportivo,460.50,847.32,105,no,Piezas,7,si
+ZAPA-0306,Zapato escolar corta #307,Zapato escolar,474.00,606.72,114,no,Piezas,8,si
+ZAPA-0307,Zapato casual premium #308,Zapato casual,487.50,658.13,3,no,Piezas,9,si
+ZAPA-0308,Zapato vestir negra #309,Zapato vestir,499.00,708.58,12,no,Piezas,10,si
+SAND-0309,Sandalia gris #310,Sandalia,512.50,763.63,21,si,Pares,11,si
+PANT-0310,Pantufla corta #311,Pantufla,526.00,820.56,30,no,Piezas,2,si
+MOCA-0311,Mocasín premium #312,Mocasín,539.50,879.39,39,no,Piezas,3,si
+ALPA-0312,Alpargata negra #313,Alpargata,551.00,936.70,48,no,Piezas,4,si
+TACO-0313,Tacón gris #314,Tacón,564.50,999.16,57,no,Piezas,5,si
+BALE-0314,Balerina corta #315,Balerina,578.00,1063.52,66,no,Piezas,6,si
+CHAN-0315,Chancla premium #316,Chancla,591.50,757.12,75,si,Pares,7,si
+MULE-0316,Mule negra #317,Mule,603.00,814.05,84,no,Piezas,8,si
+CROC-0317,Croc gris #318,Croc,616.50,875.43,93,no,Piezas,9,si
+INDU-0318,Bota industrial corta #319,Industrial,630.00,938.70,102,no,Piezas,10,si
+SEND-0319,Bota senderismo premium #320,Senderismo,643.50,1003.86,111,no,Piezas,11,si
+TRAB-0320,Zapato trabajo negra #321,Trabajo,655.00,1067.65,0,no,Piezas,2,si
+BOTA-0321,Bota hule gris #322,Bota de hule,668.50,1136.45,9,no,Piezas,3,si
+BOTA-0322,Bota vaquera corta #323,Bota vaquera,682.00,1207.14,18,no,Piezas,4,si
+BOTI-0323,Botín premium #324,Botín,695.50,1279.72,27,no,Piezas,5,si
+TENI-0324,Tenis casual negra #325,Tenis casual,707.00,904.96,36,si,Piezas,6,si
+TENI-0325,Tenis deportivo gris #326,Tenis deportivo,720.50,972.68,45,no,Piezas,7,si
+ZAPA-0326,Zapato escolar corta #327,Zapato escolar,734.00,1042.28,54,no,Piezas,8,si
+ZAPA-0327,Zapato casual premium #328,Zapato casual,747.50,1113.78,63,no,Piezas,9,si
+ZAPA-0328,Zapato vestir negra #329,Zapato vestir,759.00,1184.04,72,no,Piezas,10,si
+SAND-0329,Sandalia gris #330,Sandalia,772.50,1259.18,81,si,Pares,11,si
+PANT-0330,Pantufla corta #331,Pantufla,786.00,1336.20,90,no,Piezas,2,si
+MOCA-0331,Mocasín premium #332,Mocasín,799.50,1415.12,99,no,Piezas,3,si
+ALPA-0332,Alpargata negra #333,Alpargata,811.00,1492.24,108,no,Piezas,4,si
+TACO-0333,Tacón gris #334,Tacón,104.50,133.76,117,no,Piezas,5,no
+BALE-0334,Balerina corta #335,Balerina,118.00,159.30,6,no,Piezas,6,si
+CHAN-0335,Chancla premium #336,Chancla,131.50,186.73,15,si,Pares,7,si
+MULE-0336,Mule negra #337,Mule,143.00,213.07,24,no,Piezas,8,si
+CROC-0337,Croc gris #338,Croc,156.50,244.14,33,no,Piezas,9,si
+INDU-0338,Bota industrial corta #339,Industrial,170.00,277.10,42,no,Piezas,10,si
+SEND-0339,Bota senderismo premium #340,Senderismo,183.50,311.95,51,no,Piezas,11,si
+TRAB-0340,Zapato trabajo negra #341,Trabajo,195.00,345.15,60,no,Piezas,2,si
+BOTA-0341,Bota hule gris #342,Bota de hule,208.50,383.64,69,no,Piezas,3,si
+BOTA-0342,Bota vaquera corta #343,Bota vaquera,222.00,284.16,78,no,Piezas,4,si
+BOTI-0343,Botín premium #344,Botín,235.50,317.93,87,no,Piezas,5,si
+TENI-0344,Tenis casual negra #345,Tenis casual,247.00,350.74,96,no,Piezas,6,si
+TENI-0345,Tenis deportivo gris #346,Tenis deportivo,260.50,388.14,105,no,Piezas,7,si
+ZAPA-0346,Zapato escolar corta #347,Zapato escolar,274.00,427.44,114,no,Piezas,8,si
+ZAPA-0347,Zapato casual premium #348,Zapato casual,287.50,468.63,3,no,Piezas,9,si
+ZAPA-0348,Zapato vestir negra #349,Zapato vestir,299.00,508.30,12,no,Piezas,10,si
+SAND-0349,Sandalia gris #350,Sandalia,312.50,553.13,21,si,Pares,11,si
+PANT-0350,Pantufla corta #351,Pantufla,326.00,599.84,30,no,Piezas,2,si
+MOCA-0351,Mocasín premium #352,Mocasín,339.50,434.56,39,si,Piezas,3,si
+ALPA-0352,Alpargata negra #353,Alpargata,351.00,473.85,48,no,Piezas,4,si
+TACO-0353,Tacón gris #354,Tacón,364.50,517.59,57,no,Piezas,5,si
+BALE-0354,Balerina corta #355,Balerina,378.00,563.22,66,no,Piezas,6,si
+CHAN-0355,Chancla premium #356,Chancla,391.50,610.74,75,si,Pares,7,si
+MULE-0356,Mule negra #357,Mule,403.00,656.89,84,no,Piezas,8,si
+CROC-0357,Croc gris #358,Croc,416.50,708.05,93,no,Piezas,9,si
+INDU-0358,Bota industrial corta #359,Industrial,430.00,761.10,102,no,Piezas,10,si
+SEND-0359,Bota senderismo premium #360,Senderismo,443.50,816.04,111,no,Piezas,11,si
+TRAB-0360,Zapato trabajo negra #361,Trabajo,455.00,582.40,0,no,Piezas,2,si
+BOTA-0361,Bota hule gris #362,Bota de hule,468.50,632.48,9,no,Piezas,3,si
+BOTA-0362,Bota vaquera corta #363,Bota vaquera,482.00,684.44,18,no,Piezas,4,si
+BOTI-0363,Botín premium #364,Botín,495.50,738.29,27,no,Piezas,5,si
+TENI-0364,Tenis casual negra #365,Tenis casual,507.00,790.92,36,no,Piezas,6,si
+TENI-0365,Tenis deportivo gris #366,Tenis deportivo,520.50,848.42,45,no,Piezas,7,si
+ZAPA-0366,Zapato escolar corta #367,Zapato escolar,534.00,907.80,54,no,Piezas,8,si
+ZAPA-0367,Zapato casual premium #368,Zapato casual,547.50,969.08,63,no,Piezas,9,si
+ZAPA-0368,Zapato vestir negra #369,Zapato vestir,559.00,1028.56,72,no,Piezas,10,si
+SAND-0369,Sandalia gris #370,Sandalia,572.50,732.80,81,si,Pares,11,si
+PANT-0370,Pantufla corta #371,Pantufla,586.00,791.10,90,no,Piezas,2,no
+MOCA-0371,Mocasín premium #372,Mocasín,599.50,851.29,99,no,Piezas,3,si
+ALPA-0372,Alpargata negra #373,Alpargata,611.00,910.39,108,no,Piezas,4,si
+TACO-0373,Tacón gris #374,Tacón,624.50,974.22,117,no,Piezas,5,si
+BALE-0374,Balerina corta #375,Balerina,638.00,1039.94,6,no,Piezas,6,si
+CHAN-0375,Chancla premium #376,Chancla,651.50,1107.55,15,si,Pares,7,si
+MULE-0376,Mule negra #377,Mule,663.00,1173.51,24,no,Piezas,8,si
+CROC-0377,Croc gris #378,Croc,676.50,1244.76,33,no,Piezas,9,si
+INDU-0378,Bota industrial corta #379,Industrial,690.00,883.20,42,si,Piezas,10,si
+SEND-0379,Bota senderismo premium #380,Senderismo,703.50,949.73,51,no,Piezas,11,si
+TRAB-0380,Zapato trabajo negra #381,Trabajo,715.00,1015.30,60,no,Piezas,2,si
+BOTA-0381,Bota hule gris #382,Bota de hule,728.50,1085.46,69,no,Piezas,3,si
+BOTA-0382,Bota vaquera corta #383,Bota vaquera,742.00,1157.52,78,no,Piezas,4,si
+BOTI-0383,Botín premium #384,Botín,755.50,1231.47,87,no,Piezas,5,si
+TENI-0384,Tenis casual negra #385,Tenis casual,767.00,1303.90,96,no,Piezas,6,si
+TENI-0385,Tenis deportivo gris #386,Tenis deportivo,780.50,1381.49,105,no,Piezas,7,si
+ZAPA-0386,Zapato escolar corta #387,Zapato escolar,794.00,1460.96,114,no,Piezas,8,si
+ZAPA-0387,Zapato casual premium #388,Zapato casual,807.50,1033.60,3,no,Piezas,9,si
+ZAPA-0388,Zapato vestir negra #389,Zapato vestir,99.00,133.65,12,no,Piezas,10,si
+SAND-0389,Sandalia gris #390,Sandalia,112.50,159.75,21,si,Pares,11,si
+PANT-0390,Pantufla corta #391,Pantufla,126.00,187.74,30,no,Piezas,2,si
+MOCA-0391,Mocasín premium #392,Mocasín,139.50,217.62,39,no,Piezas,3,si
+ALPA-0392,Alpargata negra #393,Alpargata,151.00,246.13,48,no,Piezas,4,si
+TACO-0393,Tacón gris #394,Tacón,164.50,279.65,57,no,Piezas,5,si
+BALE-0394,Balerina corta #395,Balerina,178.00,315.06,66,no,Piezas,6,si
+CHAN-0395,Chancla premium #396,Chancla,191.50,352.36,75,si,Pares,7,si
+MULE-0396,Mule negra #397,Mule,203.00,259.84,84,no,Piezas,8,si
+CROC-0397,Croc gris #398,Croc,216.50,292.28,93,no,Piezas,9,si
+INDU-0398,Bota industrial corta #399,Industrial,230.00,326.60,102,no,Piezas,10,si
+SEND-0399,Bota senderismo premium #400,Senderismo,243.50,362.81,111,no,Piezas,11,si
+TRAB-0400,Zapato trabajo negra #401,Trabajo,255.00,397.80,0,no,Piezas,2,si
+BOTA-0401,Bota hule gris #402,Bota de hule,268.50,437.66,9,no,Piezas,3,si
+BOTA-0402,Bota vaquera corta #403,Bota vaquera,282.00,479.40,18,no,Piezas,4,si
+BOTI-0403,Botín premium #404,Botín,295.50,523.03,27,no,Piezas,5,si
+TENI-0404,Tenis casual negra #405,Tenis casual,307.00,564.88,36,no,Piezas,6,si
+TENI-0405,Tenis deportivo gris #406,Tenis deportivo,320.50,410.24,45,si,Piezas,7,si
+ZAPA-0406,Zapato escolar corta #407,Zapato escolar,334.00,450.90,54,no,Piezas,8,si
+ZAPA-0407,Zapato casual premium #408,Zapato casual,347.50,493.45,63,no,Piezas,9,no
+ZAPA-0408,Zapato vestir negra #409,Zapato vestir,359.00,534.91,72,no,Piezas,10,si
+SAND-0409,Sandalia gris #410,Sandalia,372.50,581.10,81,si,Pares,11,si
+PANT-0410,Pantufla corta #411,Pantufla,386.00,629.18,90,no,Piezas,2,si
+MOCA-0411,Mocasín premium #412,Mocasín,399.50,679.15,99,no,Piezas,3,si
+ALPA-0412,Alpargata negra #413,Alpargata,411.00,727.47,108,no,Piezas,4,si
+TACO-0413,Tacón gris #414,Tacón,424.50,781.08,117,no,Piezas,5,si
+BALE-0414,Balerina corta #415,Balerina,438.00,560.64,6,no,Piezas,6,si
+CHAN-0415,Chancla premium #416,Chancla,451.50,609.53,15,si,Pares,7,si
+MULE-0416,Mule negra #417,Mule,463.00,657.46,24,no,Piezas,8,si
+CROC-0417,Croc gris #418,Croc,476.50,709.99,33,no,Piezas,9,si
+INDU-0418,Bota industrial corta #419,Industrial,490.00,764.40,42,no,Piezas,10,si
+SEND-0419,Bota senderismo premium #420,Senderismo,503.50,820.71,51,no,Piezas,11,si
+TRAB-0420,Zapato trabajo negra #421,Trabajo,515.00,875.50,60,no,Piezas,2,si
+BOTA-0421,Bota hule gris #422,Bota de hule,528.50,935.45,69,no,Piezas,3,si
+BOTA-0422,Bota vaquera corta #423,Bota vaquera,542.00,997.28,78,no,Piezas,4,si
+BOTI-0423,Botín premium #424,Botín,555.50,711.04,87,no,Piezas,5,si
+TENI-0424,Tenis casual negra #425,Tenis casual,567.00,765.45,96,no,Piezas,6,si
+TENI-0425,Tenis deportivo gris #426,Tenis deportivo,580.50,824.31,105,no,Piezas,7,si
+ZAPA-0426,Zapato escolar corta #427,Zapato escolar,594.00,885.06,114,no,Piezas,8,si
+ZAPA-0427,Zapato casual premium #428,Zapato casual,607.50,947.70,3,no,Piezas,9,si
+ZAPA-0428,Zapato vestir negra #429,Zapato vestir,619.00,1008.97,12,no,Piezas,10,si
+SAND-0429,Sandalia gris #430,Sandalia,632.50,1075.25,21,si,Pares,11,si
+PANT-0430,Pantufla corta #431,Pantufla,646.00,1143.42,30,no,Piezas,2,si
+MOCA-0431,Mocasín premium #432,Mocasín,659.50,1213.48,39,no,Piezas,3,si
+ALPA-0432,Alpargata negra #433,Alpargata,671.00,858.88,48,si,Piezas,4,si
+TACO-0433,Tacón gris #434,Tacón,684.50,924.08,57,no,Piezas,5,si
+BALE-0434,Balerina corta #435,Balerina,698.00,991.16,66,no,Piezas,6,si
+CHAN-0435,Chancla premium #436,Chancla,711.50,1060.13,75,si,Pares,7,si
+MULE-0436,Mule negra #437,Mule,723.00,1127.88,84,no,Piezas,8,si
+CROC-0437,Croc gris #438,Croc,736.50,1200.50,93,no,Piezas,9,si
+INDU-0438,Bota industrial corta #439,Industrial,750.00,1275.00,102,no,Piezas,10,si
+SEND-0439,Bota senderismo premium #440,Senderismo,763.50,1351.39,111,no,Piezas,11,si
+TRAB-0440,Zapato trabajo negra #441,Trabajo,775.00,1426.00,0,no,Piezas,2,si
+BOTA-0441,Bota hule gris #442,Bota de hule,788.50,1009.28,9,no,Piezas,3,si
+BOTA-0442,Bota vaquera corta #443,Bota vaquera,802.00,1082.70,18,no,Piezas,4,si
+BOTI-0443,Botín premium #444,Botín,815.50,1158.01,27,no,Piezas,5,si
+TENI-0444,Tenis casual negra #445,Tenis casual,107.00,159.43,36,no,Piezas,6,no
+TENI-0445,Tenis deportivo gris #446,Tenis deportivo,120.50,187.98,45,no,Piezas,7,si
+ZAPA-0446,Zapato escolar corta #447,Zapato escolar,134.00,218.42,54,no,Piezas,8,si
+ZAPA-0447,Zapato casual premium #448,Zapato casual,147.50,250.75,63,no,Piezas,9,si
+ZAPA-0448,Zapato vestir negra #449,Zapato vestir,159.00,281.43,72,no,Piezas,10,si
+SAND-0449,Sandalia gris #450,Sandalia,172.50,317.40,81,si,Pares,11,si
+PANT-0450,Pantufla corta #451,Pantufla,186.00,238.08,90,no,Piezas,2,si
+MOCA-0451,Mocasín premium #452,Mocasín,199.50,269.33,99,no,Piezas,3,si
+ALPA-0452,Alpargata negra #453,Alpargata,211.00,299.62,108,no,Piezas,4,si
+TACO-0453,Tacón gris #454,Tacón,224.50,334.50,117,no,Piezas,5,si
+BALE-0454,Balerina corta #455,Balerina,238.00,371.28,6,no,Piezas,6,si
+CHAN-0455,Chancla premium #456,Chancla,251.50,409.95,15,si,Pares,7,si
+MULE-0456,Mule negra #457,Mule,263.00,447.10,24,no,Piezas,8,si
+CROC-0457,Croc gris #458,Croc,276.50,489.41,33,no,Piezas,9,si
+INDU-0458,Bota industrial corta #459,Industrial,290.00,533.60,42,no,Piezas,10,si
+SEND-0459,Bota senderismo premium #460,Senderismo,303.50,388.48,51,si,Piezas,11,si
+TRAB-0460,Zapato trabajo negra #461,Trabajo,315.00,425.25,60,no,Piezas,2,si
+BOTA-0461,Bota hule gris #462,Bota de hule,328.50,466.47,69,no,Piezas,3,si
+BOTA-0462,Bota vaquera corta #463,Bota vaquera,342.00,509.58,78,no,Piezas,4,si
+BOTI-0463,Botín premium #464,Botín,355.50,554.58,87,no,Piezas,5,si
+TENI-0464,Tenis casual negra #465,Tenis casual,367.00,598.21,96,no,Piezas,6,si
+TENI-0465,Tenis deportivo gris #466,Tenis deportivo,380.50,646.85,105,no,Piezas,7,si
+ZAPA-0466,Zapato escolar corta #467,Zapato escolar,394.00,697.38,114,no,Piezas,8,si
+ZAPA-0467,Zapato casual premium #468,Zapato casual,407.50,749.80,3,no,Piezas,9,si
+ZAPA-0468,Zapato vestir negra #469,Zapato vestir,419.00,536.32,12,no,Piezas,10,si
+SAND-0469,Sandalia gris #470,Sandalia,432.50,583.88,21,si,Pares,11,si
+PANT-0470,Pantufla corta #471,Pantufla,446.00,633.32,30,no,Piezas,2,si
+MOCA-0471,Mocasín premium #472,Mocasín,459.50,684.65,39,no,Piezas,3,si
+ALPA-0472,Alpargata negra #473,Alpargata,471.00,734.76,48,no,Piezas,4,si
+TACO-0473,Tacón gris #474,Tacón,484.50,789.74,57,no,Piezas,5,si
+BALE-0474,Balerina corta #475,Balerina,498.00,846.60,66,no,Piezas,6,si
+CHAN-0475,Chancla premium #476,Chancla,511.50,905.36,75,si,Pares,7,si
+MULE-0476,Mule negra #477,Mule,523.00,962.32,84,no,Piezas,8,si
+CROC-0477,Croc gris #478,Croc,536.50,686.72,93,no,Piezas,9,si
+INDU-0478,Bota industrial corta #479,Industrial,550.00,742.50,102,no,Piezas,10,si
+SEND-0479,Bota senderismo premium #480,Senderismo,563.50,800.17,111,no,Piezas,11,si
+TRAB-0480,Zapato trabajo negra #481,Trabajo,575.00,856.75,0,no,Piezas,2,si
+BOTA-0481,Bota hule gris #482,Bota de hule,588.50,918.06,9,no,Piezas,3,no
+BOTA-0482,Bota vaquera corta #483,Bota vaquera,602.00,981.26,18,no,Piezas,4,si
+BOTI-0483,Botín premium #484,Botín,615.50,1046.35,27,no,Piezas,5,si
+TENI-0484,Tenis casual negra #485,Tenis casual,627.00,1109.79,36,no,Piezas,6,si
+TENI-0485,Tenis deportivo gris #486,Tenis deportivo,640.50,1178.52,45,no,Piezas,7,si
+ZAPA-0486,Zapato escolar corta #487,Zapato escolar,654.00,837.12,54,si,Piezas,8,si
+ZAPA-0487,Zapato casual premium #488,Zapato casual,667.50,901.13,63,no,Piezas,9,si
+ZAPA-0488,Zapato vestir negra #489,Zapato vestir,679.00,964.18,72,no,Piezas,10,si
+SAND-0489,Sandalia gris #490,Sandalia,692.50,1031.83,81,si,Pares,11,si
+PANT-0490,Pantufla corta #491,Pantufla,706.00,1101.36,90,no,Piezas,2,si
+MOCA-0491,Mocasín premium #492,Mocasín,719.50,1172.79,99,no,Piezas,3,si
+ALPA-0492,Alpargata negra #493,Alpargata,731.00,1242.70,108,no,Piezas,4,si
+TACO-0493,Tacón gris #494,Tacón,744.50,1317.77,117,no,Piezas,5,si
+BALE-0494,Balerina corta #495,Balerina,758.00,1394.72,6,no,Piezas,6,si
+CHAN-0495,Chancla premium #496,Chancla,771.50,987.52,15,si,Pares,7,si
+MULE-0496,Mule negra #497,Mule,783.00,1057.05,24,no,Piezas,8,si
+CROC-0497,Croc gris #498,Croc,796.50,1131.03,33,no,Piezas,9,si
+INDU-0498,Bota industrial corta #499,Industrial,810.00,1206.90,42,no,Piezas,10,si
+SEND-0499,Bota senderismo premium #500,Senderismo,103.50,161.46,51,no,Piezas,11,si
+TRAB-0500,Zapato trabajo negra #501,Trabajo,115.00,187.45,60,no,Piezas,2,si
+BOTA-0501,Bota hule gris #502,Bota de hule,128.50,218.45,69,no,Piezas,3,si
+BOTA-0502,Bota vaquera corta #503,Bota vaquera,142.00,251.34,78,no,Piezas,4,si
+BOTI-0503,Botín premium #504,Botín,155.50,286.12,87,no,Piezas,5,si
+TENI-0504,Tenis casual negra #505,Tenis casual,167.00,213.76,96,no,Piezas,6,si
+TENI-0505,Tenis deportivo gris #506,Tenis deportivo,180.50,243.68,105,no,Piezas,7,si
+ZAPA-0506,Zapato escolar corta #507,Zapato escolar,194.00,275.48,114,no,Piezas,8,si
+ZAPA-0507,Zapato casual premium #508,Zapato casual,207.50,309.18,3,no,Piezas,9,si
+ZAPA-0508,Zapato vestir negra #509,Zapato vestir,219.00,341.64,12,no,Piezas,10,si
+SAND-0509,Sandalia gris #510,Sandalia,232.50,378.98,21,si,Pares,11,si
+PANT-0510,Pantufla corta #511,Pantufla,246.00,418.20,30,no,Piezas,2,si
+MOCA-0511,Mocasín premium #512,Mocasín,259.50,459.31,39,no,Piezas,3,si
+ALPA-0512,Alpargata negra #513,Alpargata,271.00,498.64,48,no,Piezas,4,si
+TACO-0513,Tacón gris #514,Tacón,284.50,364.16,57,si,Piezas,5,si
+BALE-0514,Balerina corta #515,Balerina,298.00,402.30,66,no,Piezas,6,si
+CHAN-0515,Chancla premium #516,Chancla,311.50,442.33,75,si,Pares,7,si
+MULE-0516,Mule negra #517,Mule,323.00,481.27,84,no,Piezas,8,si
+CROC-0517,Croc gris #518,Croc,336.50,524.94,93,no,Piezas,9,si
+INDU-0518,Bota industrial corta #519,Industrial,350.00,570.50,102,no,Piezas,10,no
+SEND-0519,Bota senderismo premium #520,Senderismo,363.50,617.95,111,no,Piezas,11,si
+TRAB-0520,Zapato trabajo negra #521,Trabajo,375.00,663.75,0,no,Piezas,2,si
+BOTA-0521,Bota hule gris #522,Bota de hule,388.50,714.84,9,no,Piezas,3,si
+BOTA-0522,Bota vaquera corta #523,Bota vaquera,402.00,514.56,18,no,Piezas,4,si
+BOTI-0523,Botín premium #524,Botín,415.50,560.93,27,no,Piezas,5,si
+TENI-0524,Tenis casual negra #525,Tenis casual,427.00,606.34,36,no,Piezas,6,si
+TENI-0525,Tenis deportivo gris #526,Tenis deportivo,440.50,656.35,45,no,Piezas,7,si
+ZAPA-0526,Zapato escolar corta #527,Zapato escolar,454.00,708.24,54,no,Piezas,8,si
+ZAPA-0527,Zapato casual premium #528,Zapato casual,467.50,762.03,63,no,Piezas,9,si
+ZAPA-0528,Zapato vestir negra #529,Zapato vestir,479.00,814.30,72,no,Piezas,10,si
+SAND-0529,Sandalia gris #530,Sandalia,492.50,871.73,81,si,Pares,11,si
+PANT-0530,Pantufla corta #531,Pantufla,506.00,931.04,90,no,Piezas,2,si
+MOCA-0531,Mocasín premium #532,Mocasín,519.50,664.96,99,no,Piezas,3,si
+ALPA-0532,Alpargata negra #533,Alpargata,531.00,716.85,108,no,Piezas,4,si
+TACO-0533,Tacón gris #534,Tacón,544.50,773.19,117,no,Piezas,5,si
+BALE-0534,Balerina corta #535,Balerina,558.00,831.42,6,no,Piezas,6,si
+CHAN-0535,Chancla premium #536,Chancla,571.50,891.54,15,si,Pares,7,si
+MULE-0536,Mule negra #537,Mule,583.00,950.29,24,no,Piezas,8,si
+CROC-0537,Croc gris #538,Croc,596.50,1014.05,33,no,Piezas,9,si
+INDU-0538,Bota industrial corta #539,Industrial,610.00,1079.70,42,no,Piezas,10,si
+SEND-0539,Bota senderismo premium #540,Senderismo,623.50,1147.24,51,no,Piezas,11,si
+TRAB-0540,Zapato trabajo negra #541,Trabajo,635.00,812.80,60,si,Piezas,2,si
+BOTA-0541,Bota hule gris #542,Bota de hule,648.50,875.48,69,no,Piezas,3,si
+BOTA-0542,Bota vaquera corta #543,Bota vaquera,662.00,940.04,78,no,Piezas,4,si
+BOTI-0543,Botín premium #544,Botín,675.50,1006.50,87,no,Piezas,5,si
+TENI-0544,Tenis casual negra #545,Tenis casual,687.00,1071.72,96,no,Piezas,6,si
+TENI-0545,Tenis deportivo gris #546,Tenis deportivo,700.50,1141.82,105,no,Piezas,7,si
+ZAPA-0546,Zapato escolar corta #547,Zapato escolar,714.00,1213.80,114,no,Piezas,8,si
+ZAPA-0547,Zapato casual premium #548,Zapato casual,727.50,1287.67,3,no,Piezas,9,si
+ZAPA-0548,Zapato vestir negra #549,Zapato vestir,739.00,1359.76,12,no,Piezas,10,si
+SAND-0549,Sandalia gris #550,Sandalia,752.50,963.20,21,si,Pares,11,si
+PANT-0550,Pantufla corta #551,Pantufla,766.00,1034.10,30,no,Piezas,2,si
+MOCA-0551,Mocasín premium #552,Mocasín,779.50,1106.89,39,no,Piezas,3,si
+ALPA-0552,Alpargata negra #553,Alpargata,791.00,1178.59,48,no,Piezas,4,si
+TACO-0553,Tacón gris #554,Tacón,804.50,1255.02,57,no,Piezas,5,si
+BALE-0554,Balerina corta #555,Balerina,98.00,159.74,66,no,Piezas,6,si
+CHAN-0555,Chancla premium #556,Chancla,111.50,189.55,75,si,Pares,7,no
+MULE-0556,Mule negra #557,Mule,123.00,217.71,84,no,Piezas,8,si
+CROC-0557,Croc gris #558,Croc,136.50,251.16,93,no,Piezas,9,si
+INDU-0558,Bota industrial corta #559,Industrial,150.00,192.00,102,no,Piezas,10,si
+SEND-0559,Bota senderismo premium #560,Senderismo,163.50,220.73,111,no,Piezas,11,si
+TRAB-0560,Zapato trabajo negra #561,Trabajo,175.00,248.50,0,no,Piezas,2,si
+BOTA-0561,Bota hule gris #562,Bota de hule,188.50,280.87,9,no,Piezas,3,si
+BOTA-0562,Bota vaquera corta #563,Bota vaquera,202.00,315.12,18,no,Piezas,4,si
+BOTI-0563,Botín premium #564,Botín,215.50,351.27,27,no,Piezas,5,si
+TENI-0564,Tenis casual negra #565,Tenis casual,227.00,385.90,36,no,Piezas,6,si
+TENI-0565,Tenis deportivo gris #566,Tenis deportivo,240.50,425.69,45,no,Piezas,7,si
+ZAPA-0566,Zapato escolar corta #567,Zapato escolar,254.00,467.36,54,no,Piezas,8,si
+ZAPA-0567,Zapato casual premium #568,Zapato casual,267.50,342.40,63,si,Piezas,9,si
+ZAPA-0568,Zapato vestir negra #569,Zapato vestir,279.00,376.65,72,no,Piezas,10,si
+SAND-0569,Sandalia gris #570,Sandalia,292.50,415.35,81,si,Pares,11,si
+PANT-0570,Pantufla corta #571,Pantufla,306.00,455.94,90,no,Piezas,2,si
+MOCA-0571,Mocasín premium #572,Mocasín,319.50,498.42,99,no,Piezas,3,si
+ALPA-0572,Alpargata negra #573,Alpargata,331.00,539.53,108,no,Piezas,4,si
+TACO-0573,Tacón gris #574,Tacón,344.50,585.65,117,no,Piezas,5,si
+BALE-0574,Balerina corta #575,Balerina,358.00,633.66,6,no,Piezas,6,si
+CHAN-0575,Chancla premium #576,Chancla,371.50,683.56,15,si,Pares,7,si
+MULE-0576,Mule negra #577,Mule,383.00,490.24,24,no,Piezas,8,si
+CROC-0577,Croc gris #578,Croc,396.50,535.28,33,no,Piezas,9,si
+INDU-0578,Bota industrial corta #579,Industrial,410.00,582.20,42,no,Piezas,10,si
+SEND-0579,Bota senderismo premium #580,Senderismo,423.50,631.01,51,no,Piezas,11,si
+TRAB-0580,Zapato trabajo negra #581,Trabajo,435.00,678.60,60,no,Piezas,2,si
+BOTA-0581,Bota hule gris #582,Bota de hule,448.50,731.06,69,no,Piezas,3,si
+BOTA-0582,Bota vaquera corta #583,Bota vaquera,462.00,785.40,78,no,Piezas,4,si
+BOTI-0583,Botín premium #584,Botín,475.50,841.63,87,no,Piezas,5,si
+TENI-0584,Tenis casual negra #585,Tenis casual,487.00,896.08,96,no,Piezas,6,si
+TENI-0585,Tenis deportivo gris #586,Tenis deportivo,500.50,640.64,105,no,Piezas,7,si
+ZAPA-0586,Zapato escolar corta #587,Zapato escolar,514.00,693.90,114,no,Piezas,8,si
+ZAPA-0587,Zapato casual premium #588,Zapato casual,527.50,749.05,3,no,Piezas,9,si
+ZAPA-0588,Zapato vestir negra #589,Zapato vestir,539.00,803.11,12,no,Piezas,10,si
+SAND-0589,Sandalia gris #590,Sandalia,552.50,861.90,21,si,Pares,11,si
+PANT-0590,Pantufla corta #591,Pantufla,566.00,922.58,30,no,Piezas,2,si
+MOCA-0591,Mocasín premium #592,Mocasín,579.50,985.15,39,no,Piezas,3,si
+ALPA-0592,Alpargata negra #593,Alpargata,591.00,1046.07,48,no,Piezas,4,no
+TACO-0593,Tacón gris #594,Tacón,604.50,1112.28,57,no,Piezas,5,si
+BALE-0594,Balerina corta #595,Balerina,618.00,791.04,66,si,Piezas,6,si
+CHAN-0595,Chancla premium #596,Chancla,631.50,852.53,75,si,Pares,7,si
+MULE-0596,Mule negra #597,Mule,643.00,913.06,84,no,Piezas,8,si
+CROC-0597,Croc gris #598,Croc,656.50,978.18,93,no,Piezas,9,si
+INDU-0598,Bota industrial corta #599,Industrial,670.00,1045.20,102,no,Piezas,10,si
+SEND-0599,Bota senderismo premium #600,Senderismo,683.50,1114.11,111,no,Piezas,11,si
+TRAB-0600,Zapato trabajo negra #601,Trabajo,695.00,1181.50,0,no,Piezas,2,si
+BOTA-0601,Bota hule gris #602,Bota de hule,708.50,1254.05,9,no,Piezas,3,si
+BOTA-0602,Bota vaquera corta #603,Bota vaquera,722.00,1328.48,18,no,Piezas,4,si
+BOTI-0603,Botín premium #604,Botín,735.50,941.44,27,no,Piezas,5,si
+TENI-0604,Tenis casual negra #605,Tenis casual,747.00,1008.45,36,no,Piezas,6,si
+TENI-0605,Tenis deportivo gris #606,Tenis deportivo,760.50,1079.91,45,no,Piezas,7,si
+ZAPA-0606,Zapato escolar corta #607,Zapato escolar,774.00,1153.26,54,no,Piezas,8,si
+ZAPA-0607,Zapato casual premium #608,Zapato casual,787.50,1228.50,63,no,Piezas,9,si
+ZAPA-0608,Zapato vestir negra #609,Zapato vestir,799.00,1302.37,72,no,Piezas,10,si
+SAND-0609,Sandalia gris #610,Sandalia,812.50,1381.25,81,si,Pares,11,si
+PANT-0610,Pantufla corta #611,Pantufla,106.00,187.62,90,no,Piezas,2,si
+MOCA-0611,Mocasín premium #612,Mocasín,119.50,219.88,99,no,Piezas,3,si
+ALPA-0612,Alpargata negra #613,Alpargata,131.00,167.68,108,no,Piezas,4,si
+TACO-0613,Tacón gris #614,Tacón,144.50,195.08,117,no,Piezas,5,si
+BALE-0614,Balerina corta #615,Balerina,158.00,224.36,6,no,Piezas,6,si
+CHAN-0615,Chancla premium #616,Chancla,171.50,255.53,15,si,Pares,7,si
+MULE-0616,Mule negra #617,Mule,183.00,285.48,24,no,Piezas,8,si
+CROC-0617,Croc gris #618,Croc,196.50,320.30,33,no,Piezas,9,si
+INDU-0618,Bota industrial corta #619,Industrial,210.00,357.00,42,no,Piezas,10,si
+SEND-0619,Bota senderismo premium #620,Senderismo,223.50,395.60,51,no,Piezas,11,si
+TRAB-0620,Zapato trabajo negra #621,Trabajo,235.00,432.40,60,no,Piezas,2,si
+BOTA-0621,Bota hule gris #622,Bota de hule,248.50,318.08,69,si,Piezas,3,si
+BOTA-0622,Bota vaquera corta #623,Bota vaquera,262.00,353.70,78,no,Piezas,4,si
+BOTI-0623,Botín premium #624,Botín,275.50,391.21,87,no,Piezas,5,si
+TENI-0624,Tenis casual negra #625,Tenis casual,287.00,427.63,96,no,Piezas,6,si
+TENI-0625,Tenis deportivo gris #626,Tenis deportivo,300.50,468.78,105,no,Piezas,7,si
+ZAPA-0626,Zapato escolar corta #627,Zapato escolar,314.00,511.82,114,no,Piezas,8,si
+ZAPA-0627,Zapato casual premium #628,Zapato casual,327.50,556.75,3,no,Piezas,9,si
+ZAPA-0628,Zapato vestir negra #629,Zapato vestir,339.00,600.03,12,no,Piezas,10,si
+SAND-0629,Sandalia gris #630,Sandalia,352.50,648.60,21,si,Pares,11,no
+PANT-0630,Pantufla corta #631,Pantufla,366.00,468.48,30,no,Piezas,2,si
+MOCA-0631,Mocasín premium #632,Mocasín,379.50,512.33,39,no,Piezas,3,si
+ALPA-0632,Alpargata negra #633,Alpargata,391.00,555.22,48,no,Piezas,4,si
+TACO-0633,Tacón gris #634,Tacón,404.50,602.71,57,no,Piezas,5,si
+BALE-0634,Balerina corta #635,Balerina,418.00,652.08,66,no,Piezas,6,si
+CHAN-0635,Chancla premium #636,Chancla,431.50,703.35,75,si,Pares,7,si
+MULE-0636,Mule negra #637,Mule,443.00,753.10,84,no,Piezas,8,si
+CROC-0637,Croc gris #638,Croc,456.50,808.00,93,no,Piezas,9,si
+INDU-0638,Bota industrial corta #639,Industrial,470.00,864.80,102,no,Piezas,10,si
+SEND-0639,Bota senderismo premium #640,Senderismo,483.50,618.88,111,no,Piezas,11,si
+TRAB-0640,Zapato trabajo negra #641,Trabajo,495.00,668.25,0,no,Piezas,2,si
+BOTA-0641,Bota hule gris #642,Bota de hule,508.50,722.07,9,no,Piezas,3,si
+BOTA-0642,Bota vaquera corta #643,Bota vaquera,522.00,777.78,18,no,Piezas,4,si
+BOTI-0643,Botín premium #644,Botín,535.50,835.38,27,no,Piezas,5,si
+TENI-0644,Tenis casual negra #645,Tenis casual,547.00,891.61,36,no,Piezas,6,si
+TENI-0645,Tenis deportivo gris #646,Tenis deportivo,560.50,952.85,45,no,Piezas,7,si
+ZAPA-0646,Zapato escolar corta #647,Zapato escolar,574.00,1015.98,54,no,Piezas,8,si
+ZAPA-0647,Zapato casual premium #648,Zapato casual,587.50,1081.00,63,no,Piezas,9,si
+ZAPA-0648,Zapato vestir negra #649,Zapato vestir,599.00,766.72,72,si,Piezas,10,si
+SAND-0649,Sandalia gris #650,Sandalia,612.50,826.88,81,si,Pares,11,si
+PANT-0650,Pantufla corta #651,Pantufla,626.00,888.92,90,no,Piezas,2,si
+MOCA-0651,Mocasín premium #652,Mocasín,639.50,952.86,99,no,Piezas,3,si
+ALPA-0652,Alpargata negra #653,Alpargata,651.00,1015.56,108,no,Piezas,4,si
+TACO-0653,Tacón gris #654,Tacón,664.50,1083.13,117,no,Piezas,5,si
+BALE-0654,Balerina corta #655,Balerina,678.00,1152.60,6,no,Piezas,6,si
+CHAN-0655,Chancla premium #656,Chancla,691.50,1223.95,15,si,Pares,7,si
+MULE-0656,Mule negra #657,Mule,703.00,1293.52,24,no,Piezas,8,si
+CROC-0657,Croc gris #658,Croc,716.50,917.12,33,no,Piezas,9,si
+INDU-0658,Bota industrial corta #659,Industrial,730.00,985.50,42,no,Piezas,10,si
+SEND-0659,Bota senderismo premium #660,Senderismo,743.50,1055.77,51,no,Piezas,11,si
+TRAB-0660,Zapato trabajo negra #661,Trabajo,755.00,1124.95,60,no,Piezas,2,si
+BOTA-0661,Bota hule gris #662,Bota de hule,768.50,1198.86,69,no,Piezas,3,si
+BOTA-0662,Bota vaquera corta #663,Bota vaquera,782.00,1274.66,78,no,Piezas,4,si
+BOTI-0663,Botín premium #664,Botín,795.50,1352.35,87,no,Piezas,5,si
+TENI-0664,Tenis casual negra #665,Tenis casual,807.00,1428.39,96,no,Piezas,6,si
+TENI-0665,Tenis deportivo gris #666,Tenis deportivo,100.50,184.92,105,no,Piezas,7,si
+ZAPA-0666,Zapato escolar corta #667,Zapato escolar,114.00,145.92,114,no,Piezas,8,no
+ZAPA-0667,Zapato casual premium #668,Zapato casual,127.50,172.13,3,no,Piezas,9,si
+ZAPA-0668,Zapato vestir negra #669,Zapato vestir,139.00,197.38,12,no,Piezas,10,si
+SAND-0669,Sandalia gris #670,Sandalia,152.50,227.22,21,si,Pares,11,si
+PANT-0670,Pantufla corta #671,Pantufla,166.00,258.96,30,no,Piezas,2,si
+MOCA-0671,Mocasín premium #672,Mocasín,179.50,292.59,39,no,Piezas,3,si
+ALPA-0672,Alpargata negra #673,Alpargata,191.00,324.70,48,no,Piezas,4,si
+TACO-0673,Tacón gris #674,Tacón,204.50,361.97,57,no,Piezas,5,si
+BALE-0674,Balerina corta #675,Balerina,218.00,401.12,66,no,Piezas,6,si
+CHAN-0675,Chancla premium #676,Chancla,231.50,296.32,75,si,Pares,7,si
+MULE-0676,Mule negra #677,Mule,243.00,328.05,84,no,Piezas,8,si
+CROC-0677,Croc gris #678,Croc,256.50,364.23,93,no,Piezas,9,si
+INDU-0678,Bota industrial corta #679,Industrial,270.00,402.30,102,no,Piezas,10,si
+SEND-0679,Bota senderismo premium #680,Senderismo,283.50,442.26,111,no,Piezas,11,si
+TRAB-0680,Zapato trabajo negra #681,Trabajo,295.00,480.85,0,no,Piezas,2,si
+BOTA-0681,Bota hule gris #682,Bota de hule,308.50,524.45,9,no,Piezas,3,si
+BOTA-0682,Bota vaquera corta #683,Bota vaquera,322.00,569.94,18,no,Piezas,4,si
+BOTI-0683,Botín premium #684,Botín,335.50,617.32,27,no,Piezas,5,si
+TENI-0684,Tenis casual negra #685,Tenis casual,347.00,444.16,36,no,Piezas,6,si
+TENI-0685,Tenis deportivo gris #686,Tenis deportivo,360.50,486.68,45,no,Piezas,7,si
+ZAPA-0686,Zapato escolar corta #687,Zapato escolar,374.00,531.08,54,no,Piezas,8,si
+ZAPA-0687,Zapato casual premium #688,Zapato casual,387.50,577.38,63,no,Piezas,9,si
+ZAPA-0688,Zapato vestir negra #689,Zapato vestir,399.00,622.44,72,no,Piezas,10,si
+SAND-0689,Sandalia gris #690,Sandalia,412.50,672.38,81,si,Pares,11,si
+PANT-0690,Pantufla corta #691,Pantufla,426.00,724.20,90,no,Piezas,2,si
+MOCA-0691,Mocasín premium #692,Mocasín,439.50,777.91,99,no,Piezas,3,si
+ALPA-0692,Alpargata negra #693,Alpargata,451.00,829.84,108,no,Piezas,4,si
+TACO-0693,Tacón gris #694,Tacón,464.50,594.56,117,no,Piezas,5,si
+BALE-0694,Balerina corta #695,Balerina,478.00,645.30,6,no,Piezas,6,si
+CHAN-0695,Chancla premium #696,Chancla,491.50,697.93,15,si,Pares,7,si
+MULE-0696,Mule negra #697,Mule,503.00,749.47,24,no,Piezas,8,si
+CROC-0697,Croc gris #698,Croc,516.50,805.74,33,no,Piezas,9,si
+INDU-0698,Bota industrial corta #699,Industrial,530.00,863.90,42,no,Piezas,10,si
+SEND-0699,Bota senderismo premium #700,Senderismo,543.50,923.95,51,no,Piezas,11,si
+TRAB-0700,Zapato trabajo negra #701,Trabajo,555.00,982.35,60,no,Piezas,2,si
+BOTA-0701,Bota hule gris #702,Bota de hule,568.50,1046.04,69,no,Piezas,3,si
+BOTA-0702,Bota vaquera corta #703,Bota vaquera,582.00,744.96,78,si,Piezas,4,si
+BOTI-0703,Botín premium #704,Botín,595.50,803.93,87,no,Piezas,5,no
+TENI-0704,Tenis casual negra #705,Tenis casual,607.00,861.94,96,no,Piezas,6,si
+TENI-0705,Tenis deportivo gris #706,Tenis deportivo,620.50,924.54,105,no,Piezas,7,si
+ZAPA-0706,Zapato escolar corta #707,Zapato escolar,634.00,989.04,114,no,Piezas,8,si
+ZAPA-0707,Zapato casual premium #708,Zapato casual,647.50,1055.43,3,no,Piezas,9,si
+ZAPA-0708,Zapato vestir negra #709,Zapato vestir,659.00,1120.30,12,no,Piezas,10,si
+SAND-0709,Sandalia gris #710,Sandalia,672.50,1190.33,21,si,Pares,11,si
+PANT-0710,Pantufla corta #711,Pantufla,686.00,1262.24,30,no,Piezas,2,si
+MOCA-0711,Mocasín premium #712,Mocasín,699.50,895.36,39,no,Piezas,3,si
+ALPA-0712,Alpargata negra #713,Alpargata,711.00,959.85,48,no,Piezas,4,si
+TACO-0713,Tacón gris #714,Tacón,724.50,1028.79,57,no,Piezas,5,si
+BALE-0714,Balerina corta #715,Balerina,738.00,1099.62,66,no,Piezas,6,si
+CHAN-0715,Chancla premium #716,Chancla,751.50,1172.34,75,si,Pares,7,si
+MULE-0716,Mule negra #717,Mule,763.00,1243.69,84,no,Piezas,8,si
+CROC-0717,Croc gris #718,Croc,776.50,1320.05,93,no,Piezas,9,si
+INDU-0718,Bota industrial corta #719,Industrial,790.00,1398.30,102,no,Piezas,10,si
+SEND-0719,Bota senderismo premium #720,Senderismo,803.50,1478.44,111,no,Piezas,11,si
+TRAB-0720,Zapato trabajo negra #721,Trabajo,95.00,121.60,0,no,Piezas,2,si
+BOTA-0721,Bota hule gris #722,Bota de hule,108.50,146.48,9,no,Piezas,3,si
+BOTA-0722,Bota vaquera corta #723,Bota vaquera,122.00,173.24,18,no,Piezas,4,si
+BOTI-0723,Botín premium #724,Botín,135.50,201.90,27,no,Piezas,5,si
+TENI-0724,Tenis casual negra #725,Tenis casual,147.00,229.32,36,no,Piezas,6,si
+TENI-0725,Tenis deportivo gris #726,Tenis deportivo,160.50,261.62,45,no,Piezas,7,si
+ZAPA-0726,Zapato escolar corta #727,Zapato escolar,174.00,295.80,54,no,Piezas,8,si
+ZAPA-0727,Zapato casual premium #728,Zapato casual,187.50,331.88,63,no,Piezas,9,si
+ZAPA-0728,Zapato vestir negra #729,Zapato vestir,199.00,366.16,72,no,Piezas,10,si
+SAND-0729,Sandalia gris #730,Sandalia,212.50,272.00,81,si,Pares,11,si
+PANT-0730,Pantufla corta #731,Pantufla,226.00,305.10,90,no,Piezas,2,si
+MOCA-0731,Mocasín premium #732,Mocasín,239.50,340.09,99,no,Piezas,3,si
+ALPA-0732,Alpargata negra #733,Alpargata,251.00,373.99,108,no,Piezas,4,si
+TACO-0733,Tacón gris #734,Tacón,264.50,412.62,117,no,Piezas,5,si
+BALE-0734,Balerina corta #735,Balerina,278.00,453.14,6,no,Piezas,6,si
+CHAN-0735,Chancla premium #736,Chancla,291.50,495.55,15,si,Pares,7,si
+MULE-0736,Mule negra #737,Mule,303.00,536.31,24,no,Piezas,8,si
+CROC-0737,Croc gris #738,Croc,316.50,582.36,33,no,Piezas,9,si
+INDU-0738,Bota industrial corta #739,Industrial,330.00,422.40,42,no,Piezas,10,si
+SEND-0739,Bota senderismo premium #740,Senderismo,343.50,463.73,51,no,Piezas,11,si
+TRAB-0740,Zapato trabajo negra #741,Trabajo,355.00,504.10,60,no,Piezas,2,no
+BOTA-0741,Bota hule gris #742,Bota de hule,368.50,549.06,69,no,Piezas,3,si
+BOTA-0742,Bota vaquera corta #743,Bota vaquera,382.00,595.92,78,no,Piezas,4,si
+BOTI-0743,Botín premium #744,Botín,395.50,644.67,87,no,Piezas,5,si
+TENI-0744,Tenis casual negra #745,Tenis casual,407.00,691.90,96,no,Piezas,6,si
+TENI-0745,Tenis deportivo gris #746,Tenis deportivo,420.50,744.28,105,no,Piezas,7,si
+ZAPA-0746,Zapato escolar corta #747,Zapato escolar,434.00,798.56,114,no,Piezas,8,si
+ZAPA-0747,Zapato casual premium #748,Zapato casual,447.50,572.80,3,no,Piezas,9,si
+ZAPA-0748,Zapato vestir negra #749,Zapato vestir,459.00,619.65,12,no,Piezas,10,si
+SAND-0749,Sandalia gris #750,Sandalia,472.50,670.95,21,si,Pares,11,si
+PANT-0750,Pantufla corta #751,Pantufla,486.00,724.14,30,no,Piezas,2,si
+MOCA-0751,Mocasín premium #752,Mocasín,499.50,779.22,39,no,Piezas,3,si
+ALPA-0752,Alpargata negra #753,Alpargata,511.00,832.93,48,no,Piezas,4,si
+TACO-0753,Tacón gris #754,Tacón,524.50,891.65,57,no,Piezas,5,si
+BALE-0754,Balerina corta #755,Balerina,538.00,952.26,66,no,Piezas,6,si
+CHAN-0755,Chancla premium #756,Chancla,551.50,1014.76,75,si,Pares,7,si
+MULE-0756,Mule negra #757,Mule,563.00,720.64,84,si,Piezas,8,si
+CROC-0757,Croc gris #758,Croc,576.50,778.28,93,no,Piezas,9,si
+INDU-0758,Bota industrial corta #759,Industrial,590.00,837.80,102,no,Piezas,10,si
+SEND-0759,Bota senderismo premium #760,Senderismo,603.50,899.22,111,no,Piezas,11,si
+TRAB-0760,Zapato trabajo negra #761,Trabajo,615.00,959.40,0,no,Piezas,2,si
+BOTA-0761,Bota hule gris #762,Bota de hule,628.50,1024.46,9,no,Piezas,3,si
+BOTA-0762,Bota vaquera corta #763,Bota vaquera,642.00,1091.40,18,no,Piezas,4,si
+BOTI-0763,Botín premium #764,Botín,655.50,1160.23,27,no,Piezas,5,si
+TENI-0764,Tenis casual negra #765,Tenis casual,667.00,1227.28,36,no,Piezas,6,si
+TENI-0765,Tenis deportivo gris #766,Tenis deportivo,680.50,871.04,45,no,Piezas,7,si
+ZAPA-0766,Zapato escolar corta #767,Zapato escolar,694.00,936.90,54,no,Piezas,8,si
+ZAPA-0767,Zapato casual premium #768,Zapato casual,707.50,1004.65,63,no,Piezas,9,si
+ZAPA-0768,Zapato vestir negra #769,Zapato vestir,719.00,1071.31,72,no,Piezas,10,si
+SAND-0769,Sandalia gris #770,Sandalia,732.50,1142.70,81,si,Pares,11,si
+PANT-0770,Pantufla corta #771,Pantufla,746.00,1215.98,90,no,Piezas,2,si
+MOCA-0771,Mocasín premium #772,Mocasín,759.50,1291.15,99,no,Piezas,3,si
+ALPA-0772,Alpargata negra #773,Alpargata,771.00,1364.67,108,no,Piezas,4,si
+TACO-0773,Tacón gris #774,Tacón,784.50,1443.48,117,no,Piezas,5,si
+BALE-0774,Balerina corta #775,Balerina,798.00,1021.44,6,no,Piezas,6,si
+CHAN-0775,Chancla premium #776,Chancla,811.50,1095.53,15,si,Pares,7,si
+MULE-0776,Mule negra #777,Mule,103.00,146.26,24,no,Piezas,8,si
+CROC-0777,Croc gris #778,Croc,116.50,173.59,33,no,Piezas,9,no
+INDU-0778,Bota industrial corta #779,Industrial,130.00,202.80,42,no,Piezas,10,si
+SEND-0779,Bota senderismo premium #780,Senderismo,143.50,233.91,51,no,Piezas,11,si
+TRAB-0780,Zapato trabajo negra #781,Trabajo,155.00,263.50,60,no,Piezas,2,si
+BOTA-0781,Bota hule gris #782,Bota de hule,168.50,298.25,69,no,Piezas,3,si
+BOTA-0782,Bota vaquera corta #783,Bota vaquera,182.00,334.88,78,no,Piezas,4,si
+BOTI-0783,Botín premium #784,Botín,195.50,250.24,87,si,Piezas,5,si
+TENI-0784,Tenis casual negra #785,Tenis casual,207.00,279.45,96,no,Piezas,6,si
+TENI-0785,Tenis deportivo gris #786,Tenis deportivo,220.50,313.11,105,no,Piezas,7,si
+ZAPA-0786,Zapato escolar corta #787,Zapato escolar,234.00,348.66,114,no,Piezas,8,si
+ZAPA-0787,Zapato casual premium #788,Zapato casual,247.50,386.10,3,no,Piezas,9,si
+ZAPA-0788,Zapato vestir negra #789,Zapato vestir,259.00,422.17,12,no,Piezas,10,si
+SAND-0789,Sandalia gris #790,Sandalia,272.50,463.25,21,si,Pares,11,si
+PANT-0790,Pantufla corta #791,Pantufla,286.00,506.22,30,no,Piezas,2,si
+MOCA-0791,Mocasín premium #792,Mocasín,299.50,551.08,39,no,Piezas,3,si
+ALPA-0792,Alpargata negra #793,Alpargata,311.00,398.08,48,no,Piezas,4,si
+TACO-0793,Tacón gris #794,Tacón,324.50,438.08,57,no,Piezas,5,si
+BALE-0794,Balerina corta #795,Balerina,338.00,479.96,66,no,Piezas,6,si
+CHAN-0795,Chancla premium #796,Chancla,351.50,523.74,75,si,Pares,7,si
+MULE-0796,Mule negra #797,Mule,363.00,566.28,84,no,Piezas,8,si
+CROC-0797,Croc gris #798,Croc,376.50,613.70,93,no,Piezas,9,si
+INDU-0798,Bota industrial corta #799,Industrial,390.00,663.00,102,no,Piezas,10,si
+SEND-0799,Bota senderismo premium #800,Senderismo,403.50,714.20,111,no,Piezas,11,si
+TRAB-0800,Zapato trabajo negra #801,Trabajo,415.00,763.60,0,no,Piezas,2,si

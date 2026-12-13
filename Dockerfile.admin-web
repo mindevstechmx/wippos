@@ -1,0 +1,18 @@
+FROM node:20-bookworm-slim
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm install --omit=dev --no-audit --no-fund
+
+COPY admin-web ./admin-web
+COPY server ./server
+
+ENV NODE_ENV=production
+ENV ADMIN_HOST=0.0.0.0
+ENV ADMIN_PORT=8787
+ENV ADMIN_DATA_DIR=/app/admin-data
+
+EXPOSE 8787
+
+CMD ["node", "./server/admin-server.mjs"]

@@ -1,0 +1,120 @@
+{
+  "name": "wippos",
+  "private": true,
+  "version": "1.2.0",
+  "description": "Sistema de punto de venta",
+  "author": "Mindevs.tech",
+  "type": "module",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "prisma:generate": "node ./scripts/run-prisma.mjs generate",
+    "prepare:package-db": "node ./scripts/prepare-package-db.mjs",
+    "admin:server": "node ./server/admin-server.mjs",
+    "build:web": "vite build",
+    "build:electron-main": "node ./scripts/build-electron-main.mjs",
+    "dev": "npm run prisma:generate && npm run migrate:deploy && npm run build:electron-main && concurrently --kill-others-on-fail \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on tcp:5173 && electron .\"",
+    "dev:electron-local": "npm run prisma:generate && npm run migrate:deploy && npm run build:web && npm run build:electron-main && node -e \"process.env.WIPPOS_USE_DIST='1'; const {spawn}=require('node:child_process'); const child=spawn('electron',['--no-sandbox','.'],{stdio:'inherit',shell:true,env:process.env}); child.on('exit', code => process.exit(code ?? 0));\"",
+    "build": "npm run prisma:generate && npm run migrate:deploy && npm run prepare:package-db && vite build && tsc && npm run build:electron-main && electron-builder",
+    "package": "npm run prisma:generate && npm run migrate:deploy && npm run prepare:package-db && npm run build:web && npm run build:electron-main && electron-builder --publish never",
+    "package:mac": "npm run prisma:generate && npm run migrate:deploy && npm run prepare:package-db && npm run build:web && npm run build:electron-main && electron-builder --mac dmg --publish never",
+    "package:win": "npm run prisma:generate && npm run migrate:deploy && npm run prepare:package-db && npm run build:web && npm run build:electron-main && electron-builder --win nsis --publish never",
+    "package:linux": "npm run prisma:generate && npm run migrate:deploy && npm run prepare:package-db && npm run build:web && npm run build:electron-main && electron-builder --linux AppImage --publish never",
+    "migrate:status": "node ./scripts/run-prisma.mjs migrate status",
+    "migrate:deploy": "node ./scripts/run-prisma.mjs migrate deploy",
+    "migrate:dev": "node ./scripts/run-prisma.mjs migrate dev",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.0",
+    "better-sqlite3": "^12.9.0",
+    "clsx": "^2.1.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.470.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^18.16.19",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@types/uuid": "^9.0.8",
+    "@vitejs/plugin-react": "^4.2.1",
+    "app-builder-bin": "^4.0.0",
+    "concurrently": "^8.2.2",
+    "electron": "^29.1.5",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "jsdom": "^28.1.0",
+    "prisma": "^6.3.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.2.2",
+    "typescript-eslint": "^8.60.0",
+    "vite": "^5.2.0",
+    "vitest": "^1.6.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.wippos.app",
+    "productName": "WipPos",
+    "icon": "build/icons/icon.png",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icons",
+        "to": "build/icons"
+      },
+      {
+        "from": "build/package-db",
+        "to": "prisma",
+        "filter": [
+          "dev.db"
+        ]
+      },
+      {
+        "from": "prisma",
+        "to": "prisma",
+        "filter": [
+          "migrations/**/*",
+          "schema.prisma"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "**/*.node",
+      "dist-electron/generated/prisma-client/**/*",
+      "node_modules/.prisma/**/*",
+      "node_modules/@prisma/**/*"
+    ],
+    "win": {
+      "icon": "build/icons/icon.png",
+      "target": "nsis"
+    },
+    "mac": {
+      "icon": "build/icons/icon.icns",
+      "target": "dmg"
+    },
+    "linux": {
+      "icon": "build/icons/icon.png",
+      "target": "AppImage"
+    }
+  }
+}
